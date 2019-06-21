@@ -21,7 +21,7 @@ Use the following command in the directory you are in.
 Electron gets installed into your application and you now have a `node_modules` folder in your application.
 Remember to omit this from check-ins.
 
-Electron apps are developed in JavaScript using the same principles and methods found in Node.js development. All APIs and features found in Electron are accessible through the `electron` module, which can be required like any other Node.js module:
+> Electron apps are developed in JavaScript using the same principles and methods found in Node.js development. All APIs and features found in Electron are accessible through the `electron` module, which can be required like any other Node.js module:
 
 
 Create a file with the name `main.js` in your application root folder.
@@ -30,7 +30,7 @@ Start the application by adding the electron module to the `main.js` file
 
 `const electron = require('electron')`
 
-The electron module exposes features in namespaces. As examples, the lifecycle of the application is managed through electron.app, windows can be created using the electron.BrowserWindow class. A simple main.js file might wait for the application to be ready and open a window:
+> The electron module exposes features in namespaces. As examples, the lifecycle of the application is managed through electron.app, windows can be created using the electron.BrowserWindow class. A simple main.js file might wait for the application to be ready and open a window:
 
 Below is the simple example to just open a window.
 Edit your `main.js` file to look like this:
@@ -89,22 +89,14 @@ For example:
 
 Your folder structure should look like this now:
 ``` 
-+-- _config.yml
-+-- _drafts
-|   +-- begin-with-the-crazy-ideas.textile
-|   +-- on-simplicity-in-technology.markdown
-+-- _includes
-|   +-- footer.html
-|   +-- header.html
-+-- _layouts
-|   +-- default.html
-|   +-- post.html
-+-- _posts
-|   +-- 2007-10-29-why-every-programmer-should-play-nethack.textile
-|   +-- 2009-04-26-barcamp-boston-4-roundup.textile
-+-- _data
-|   +-- members.yml
-+-- _site
-+-- index.html
-
++-- application_folder
+|   +-- node_modules
+|   +-- index.html
+|   +-- main.js
+|   +-- package-lock.json
+|   +-- README.md
 ```
+
+
+
+
