@@ -1,7 +1,4 @@
-# Electron examples
-Electron examples
 This was extracted from : https://electronjs.org/docs/tutorial/first-app
-
 
 Create an application folder.
 
