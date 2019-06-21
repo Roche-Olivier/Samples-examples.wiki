@@ -32,6 +32,7 @@ Start the application by adding the electron module to the `main.js` file
 The electron module exposes features in namespaces. As examples, the lifecycle of the application is managed through electron.app, windows can be created using the electron.BrowserWindow class. A simple main.js file might wait for the application to be ready and open a window:
 
 Below is the simple example to just open a window.
+Edit your `main.js` file to look like this:
 
 ``` 
  const { app, BrowserWindow } = require('electron')
@@ -53,6 +54,24 @@ Below is the simple example to just open a window.
 app.on('ready', createWindow)
 ```
 
+Create a new file called `index.html` in the application root folder.
 
+Edit your `index.html` file to look like this:
+
+``` 
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Hello World!</title>
+  </head>
+  <body>
+    <h1>Hello World!</h1>
+    We are using node <script>document.write(process.versions.node)</script>,
+    Chrome <script>document.write(process.versions.chrome)</script>,
+    and Electron <script>document.write(process.versions.electron)</script>.
+  </body>
+</html>
+```
 
 
