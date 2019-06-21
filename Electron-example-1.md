@@ -18,7 +18,8 @@ Use the following command in the directory you are in.
 
 `> npm install electron`
 
-Your app is now ready.
+Electron gets installed into your application and you now have a `node_modules` folder in your application.
+Remember to omit this from check-ins.
 
 Electron apps are developed in JavaScript using the same principles and methods found in Node.js development. All APIs and features found in Electron are accessible through the `electron` module, which can be required like any other Node.js module:
 
@@ -74,4 +75,36 @@ Edit your `index.html` file to look like this:
 </html>
 ```
 
+Create a `README.md` file to detail you application.
+Read-me files are normally done in mark down
 
+For example:
+``` 
+# Electron example 1  - A very basic application
+
+[Consult the wiki for more info.](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1)
+
+```
+
+
+Your folder structure should look like this now:
+``` 
++-- _config.yml
++-- _drafts
+|   +-- begin-with-the-crazy-ideas.textile
+|   +-- on-simplicity-in-technology.markdown
++-- _includes
+|   +-- footer.html
+|   +-- header.html
++-- _layouts
+|   +-- default.html
+|   +-- post.html
++-- _posts
+|   +-- 2007-10-29-why-every-programmer-should-play-nethack.textile
+|   +-- 2009-04-26-barcamp-boston-4-roundup.textile
++-- _data
+|   +-- members.yml
++-- _site
++-- index.html
+
+```
