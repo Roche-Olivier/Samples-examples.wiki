@@ -6,7 +6,7 @@ Welcome to the Examples wiki!
 
 [Example 2 (Logical folder structure)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-2-(Logical-folder-structure))
 
-[Example 3 (Splitting-the-main-file)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-3-(Splitting-the-main-file))
+[Example 3 (Splitting the main file)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-3-(Splitting-the-main-file))
 
 [Example 4 - My first app](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1)
 
