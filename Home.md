@@ -24,3 +24,35 @@ Use the following command in the directory you are in.
 Your app is now ready.
 
 Electron apps are developed in JavaScript using the same principles and methods found in Node.js development. All APIs and features found in Electron are accessible through the `electron` module, which can be required like any other Node.js module:
+
+
+Create a file with the name `main.js` in your application root folder.
+
+Start the application by adding the electron module to the `main.js` file
+
+`const electron = require('electron')`
+
+The electron module exposes features in namespaces. As examples, the lifecycle of the application is managed through electron.app, windows can be created using the electron.BrowserWindow class. A simple main.js file might wait for the application to be ready and open a window:
+
+`const { app, BrowserWindow } = require('electron')`
+
+`function createWindow () {`
+  `// Create the browser window.`
+  `let win = new BrowserWindow({`
+    `width: 800,`
+    `height: 600,`
+    `webPreferences: {`
+      `nodeIntegration: true`
+    `}`
+  `})`
+
+  `// and load the index.html of the app.`
+  `win.loadFile('index.html')`
+`}`
+
+`app.on('ready', createWindow)`
+
+
+
+
+
