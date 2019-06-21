@@ -2,8 +2,12 @@
 
 Firstly we need to create directory `renderer` with the following path `src > content > renderer`.
 
+
+
 Create a file called `app_main_renderer.js` in the `renderer` directory.
+
 This file will be used in the `app_main.html` page. 
+
 Match the name of the renderer with the name of the page.
 
 
