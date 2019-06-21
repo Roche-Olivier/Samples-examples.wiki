@@ -7,11 +7,14 @@ We would not like to have hundreds of files in the root directory, so lets creat
 The html is the first glaring item we would like to get into a separate directory.
 
 Create a `src` directory under your application directory. Then create a sub directory under `src` called `content`.
-This now sets the environment for all the pages and their content.
 
-Now lets create all the parts within the content folder.
+We have created an area for all the pages and their content.
+
+Now lets create all the parts within the `content` folder.
 Create the following folders under `content`  : `css`, `images`, `js`, `pages`
 
+
+***
 
 
 
