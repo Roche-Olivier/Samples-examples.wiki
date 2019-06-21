@@ -1,1 +1,0 @@
-Example 2 - Logical folder structure
