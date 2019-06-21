@@ -2,8 +2,10 @@
 
 Firstly we need to create directory `renderer` with the following path `src > content > renderer`.
 
-Create a file called `app_main_renderer.js` in the `renderer` directory, this file will be used in the `app_main.html` page. 
-This is the reason for the rename of the index.html file in example 3
+Create a file called `app_main_renderer.js` in the `renderer` directory.
+This file will be used in the `app_main.html` page. 
+Match the name of the renderer with the name of the page.
+
 
 Your `app_main_renderer.js` file will look like this when we are finished. 
 ```
