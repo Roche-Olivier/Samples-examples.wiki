@@ -107,6 +107,7 @@ Run the following command :
 
 `> npm start `
 
-
+Your application will start and open an electron window that looks like this:
+![applicaiton_image](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Application screen")
 
 
