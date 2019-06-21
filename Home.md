@@ -22,3 +22,5 @@ Use the following command in the directory you are in.
 > npm install electron
 
 Your app is now ready.
+
+Electron apps are developed in JavaScript using the same principles and methods found in Node.js development. All APIs and features found in Electron are accessible through the electron module, which can be required like any other Node.js module:
