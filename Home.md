@@ -1,8 +1,7 @@
 Welcome to the Examples wiki!
 
-
-Electron
-Example 1
-
+# Electron examples
+### Basic examples
+[Example 1 - My first app](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1)
 
 
