@@ -8,6 +8,6 @@ Welcome to the Examples wiki!
 
 [Example 3 (Splitting the main file)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-3-(Splitting-the-main-file))
 
-[Example 4 - My first app](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1)
+[Example 4 (Renderer and ipc main events)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-4-(Renderer-and-ipc-main-events))
 
 
