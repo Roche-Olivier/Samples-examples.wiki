@@ -86,6 +86,7 @@ Your folder structure should look like this now:
 |            +-- index.html
 |   +-- main.js
 |   +-- package-lock.json
+|   +-- package.json
 |   +-- README.md
 ```
 
