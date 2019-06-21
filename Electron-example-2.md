@@ -1,1 +1,1 @@
-Electron-example-2
+Example 2 - Logical folder structure
