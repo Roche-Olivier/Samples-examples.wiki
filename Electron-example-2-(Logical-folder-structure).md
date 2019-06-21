@@ -1,8 +1,21 @@
-Example 2 - Logical folder structure
-
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
 
-This was extracted from : https://electronjs.org/docs/tutorial/first-app
+This part is how i like to set up my directory structure for an application.
+
+We would not like to have hundreds of files in the root directory, so lets create a directory structure where we can group things together.
+
+The html is the first glaring item we would like to get into a separate directory.
+
+Create a `src` directory under your application directory. Then create a sub directory under `src` called `content`.
+This now sets the environment for all the pages and their content.
+
+Now lets create all the parts within the content folder.
+Create the following folders under `content`  : `css`, `images`, `js`, `pages`
+
+
+
+
+
 
 Create an application folder.
 
