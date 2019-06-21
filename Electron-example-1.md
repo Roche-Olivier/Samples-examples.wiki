@@ -97,6 +97,19 @@ Your folder structure should look like this now:
 |   +-- README.md
 ```
 
+Edit your `package.json` file , and add the `start` command to the `scripts` item for example:
+``` 
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+```
+
+Save all the files and open your command prompt in your application folder.
+Run the following command :
+
+`> npm start `
+
 
 
 
