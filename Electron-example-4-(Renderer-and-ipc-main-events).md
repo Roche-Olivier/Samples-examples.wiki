@@ -70,11 +70,13 @@ Add the following script tags in your body of your app_main.html file
 Your html page will now fire an event to the ipcMain process as soon as everything is loaded.
 
 BUT WAIT , What ipcMain , we dont have anything like that. In example 3 we added a file called ipc_main.js
-Add the following code the the ipc_main.js file
+Add the following code the the ipc_main.js file. This will call the sender back.
 ```
 const { ipcMain } = require('electron')
 ipcMain.on('opened_main_page',(event, arg)=>{
     console.log(arg)
+    event.reply('opened_main_page_reply', 'Start to open the page, all content is loaded and the log of the opening is 
+    caught.')
 })
 ```
 
@@ -84,6 +86,20 @@ const start = require('./src/ipc/_start')
 const ipc_main = require('./src/ipc/ipc_main')
 ```
 
+
+Update the java script on the `app_main.html` file to handle the response from the `ipcMain` process
+
+```
+<script>
+  const { ipcRenderer } = require('electron')
+  ipcRenderer.on('opened_main_page_reply', (event, arg) => {
+
+    console.log(arg)
+    //everything is loaded start the page load
+
+  })
+</script>
+```
 
 
 
