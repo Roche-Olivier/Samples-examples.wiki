@@ -39,7 +39,7 @@ console.log("renderer loaded")
 ```
 
 
-This part is an event listener to check when the page is loaded. The method described above catches both the DOM ready and PAGE ready events.
+This part is an event listener to check when the page is loaded. The method catches both the DOM ready and PAGE ready events.
 ```
 const { ipcRenderer } = require('electron')
 console.log("renderer loaded")
@@ -54,11 +54,35 @@ document.addEventListener('readystatechange', event => {
 ```
 
 To fire an event to the ipcMain process you call the `ipcRenderer.send` command.
-The first parameter is the event name and the second part if the data
+The first parameter is the event name and the second part is the data
 ```
 ipcRenderer.send('opened_main_page', 'User opened page, all content loaded.')
 ```
 
+
+Add the following script tags in your body of your app_main.html file
+```
+    <script>
+        require('../renderer/app_main_renderer.js')
+    </script>
+```
+
+Your html page will now fire an event to the ipcMain process as soon as everything is loaded.
+
+BUT WAIT , What ipcMain , we dont have anything like that. In example 3 we added a file called ipc_main.js
+Add the following code the the ipc_main.js file
+```
+const { ipcMain } = require('electron')
+ipcMain.on('opened_main_page',(event, arg)=>{
+    console.log(arg)
+})
+```
+
+Update the main.js file to import the ipc_main.js file when loading the application
+```
+const start = require('./src/ipc/_start')
+const ipc_main = require('./src/ipc/ipc_main')
+```
 
 
 
@@ -74,6 +98,8 @@ Your folder structure should look like this now:
 |         +-- js
 |         +-- pages
 |            +-- app_main.html
+|         +-- renderer
+|            +-- app_main_renderer.js
 |      +-- ipc
 |         +-- _start.js
 |         +-- ipc_main.js
