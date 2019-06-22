@@ -64,19 +64,50 @@ The only thing left to do is add a start command to the  `package.json` file lik
 
 ```
 
-You can now type the command 
+You can now type the command:
+ 
 `> npm start`
-on the command line in your main application directory
+
+on the command line in your main application directory.
+
 This will show 'hello world' on the output and then end the application.
 
 
-
-
+Now that we have a working node application , we can start adding more packages to the application to make it the application type we desire. We will be creating a web application , so we need a web server to handle http request.
 
 For the web server we will use express.
 For the npm package details you can visit the site @
 
 `> https://www.npmjs.com/package/express`
+
+
+In the main application directory run the following command  : 
+
+`> npm install express`
+
+This will install the express package so we can use it.
+
+
+Open your `index.js` file and change the code to be the following:
+```
+const express = require('express')
+const app = express()
+ 
+app.get('/', function (req, res) {
+  res.send('Hello World')
+})
+ 
+app.listen(3100)
+```
+
+Save the file and run the application.
+
+Run the application in the main application directory with the following command  : 
+
+`> npm start`
+
+
+
 
 
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
