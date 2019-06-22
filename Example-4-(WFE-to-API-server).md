@@ -180,9 +180,15 @@ Try the following url in your browser
 
 `> http://localhost:3102/api-interact`
 
-You will now see the body of the page messgae on the screen.
+You will now see the 'body of the page' message on the screen, and 
+
+`> http://localhost:3102/`
+
+will show your hello world message.
 
 
+
+***
 
 
 
