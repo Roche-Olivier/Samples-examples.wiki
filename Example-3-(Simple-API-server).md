@@ -237,7 +237,7 @@ So try the following url in your browser
 
 `> http://localhost:3101/ex1/api/v1/item`
 
-This will return a json object for some application to cunsume.
-
+This will return a json object for some application to consume.
+> {"success":true,"httpStatusCode":200,"data":"read all item"}
 
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
