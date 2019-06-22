@@ -4,7 +4,7 @@
 
 [NodeJs installation](https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation)
 
-[Basics](https://github.com/Roche-Olivier/Examples/wiki/Getting-started)
+[Basics](https://github.com/Roche-Olivier/Examples/wiki/Basics)
 
 
 
