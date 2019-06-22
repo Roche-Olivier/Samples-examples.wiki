@@ -12,7 +12,7 @@ Welcome to the Examples wiki!
 
 [Example 5 (Objects and methods)](https://github.com/Roche-Olivier/Examples/wiki/Example-5-(Objects-and-methods))
 
-[Example 6 (Renderer and ipc main events)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-4-(Renderer-and-ipc-main-events))
+[Example 6 (Adding jquery to your page)](https://github.com/Roche-Olivier/Examples/wiki/Example-6-(Adding-jquery-to-your-page))
 
 
 
