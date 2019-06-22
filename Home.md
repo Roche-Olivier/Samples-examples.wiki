@@ -10,7 +10,6 @@
 
 ##### NodeJs examples
 
-[Example 1 (NodeJs Installation)](https://github.com/Roche-Olivier/Examples/wiki/Example-1-(NodeJs-Installation))
 
 [Example 2 (Simple WFE server)](https://github.com/Roche-Olivier/Examples/wiki/Example-2-(Simple-WFE-server))
 
