@@ -320,6 +320,13 @@ app.use('/js/', express.static(path.join(__dirname, '/content/js')));
 Save all the files and run the application.
 
 
+You will see an error in the dev tools on the page , and it reads like this :
+> Access to XMLHttpRequest at 'http://localhost:3101/ex1/api/v1/item/?_=1561214103274' from origin 'http://localhost:3102' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource
+
+This means the API site does not have CORS enabled.
+
+We will work with cord in the next lesson on enabling cross domain calls with WFE and API sites.
+
 
 
 
