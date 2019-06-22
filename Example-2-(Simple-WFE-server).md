@@ -44,7 +44,7 @@ Your `package.json` file will look like this now:
 Add an `index.js` file to your main application directory.
 Add the following code the the `index.js` file:
 ```
-console.log("hello")
+console.log("hello world")
 ```
 
 The only thing left to do is add a start command to the  `package.json` file like this:
@@ -67,7 +67,7 @@ The only thing left to do is add a start command to the  `package.json` file lik
 You can now type the command 
 `> npm start`
 on the command line in your main application directory
-This will show hello world on the output and then end the application.
+This will show 'hello world' on the output and then end the application.
 
 
 
