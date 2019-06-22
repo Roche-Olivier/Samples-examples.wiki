@@ -109,9 +109,3 @@ Save all the files and open your command prompt in your application folder.
 Run the following command :
 
 `> npm start `
-
-Your application will start and open an electron window that looks like this:
-
-![applicaiton_image](https://github.com/Roche-Olivier/Examples/blob/master/Images/ex1_electron_screen.png "Application screen")
-
-[Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
