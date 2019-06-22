@@ -106,8 +106,10 @@ Run the application in the main application directory with the following command
 
 `> npm start`
 
+The console output will still be 'hello world' but the application does not end , it sits in a wait status listening on port 3100 for any http traffic.
 
+Open your browser and navigate to the following page: http://localhost:3100/
 
-
+The page will return 'hello world' as well , and that's the express server handling that.
 
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
