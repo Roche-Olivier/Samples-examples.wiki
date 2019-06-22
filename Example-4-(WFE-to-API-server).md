@@ -29,7 +29,7 @@ This will initialize your project and create a `package.json` file
 Your `package.json` file will look like this now:
 ```
 {
-  "name": "basicapi",
+  "name": "basicinteract",
   "version": "1.0.0",
   "description": "[Examples wiki...](https://github.com/Roche-Olivier/Examples/wiki)",
   "main": "index.js",
@@ -61,6 +61,7 @@ The only thing left to do is add a start command to the  `package.json` file lik
   "author": "",
   "license": "ISC"
 }
+
 
 ```
 
