@@ -8,7 +8,7 @@
 
 [Example 3 (Simple API server)](https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server))
 
-[Example 4 (WFE to API server)](https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server))
+[Example 4 (WFE to API server)](https://github.com/Roche-Olivier/Examples/wiki/Example-4-(WFE-to-API-server))
 
 ##### Electron examples
 [Example 1 (Hello world)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1-(Hello-world))
