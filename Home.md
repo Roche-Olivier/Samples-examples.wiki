@@ -14,7 +14,7 @@ Welcome to the Examples wiki!
 
 [Example 6 (Adding jquery to your page)](https://github.com/Roche-Olivier/Examples/wiki/Example-6-(Adding-jquery-to-your-page))
 
-[Example 7 (Adding npm packages)](https://github.com/Roche-Olivier/Examples/wiki/Example-7-(Adding-npm-packages))
+[Example 7 (using npm packages)](https://github.com/Roche-Olivier/Examples/wiki/Example-7-(using-npm-packages))
 
 
 
