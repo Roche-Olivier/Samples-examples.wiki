@@ -7,16 +7,19 @@ Then do the following
 In your Hyper-V manager, open the Virtual switch manager, and add the following
 
 > Primary Virtual Switch
+
 > External network
 
 Now you have a new network called Primary Virtual Switch
 
 Make sure Kubernetes is not running on your Docker desktop app, and then check your folders if there is no ~/.minikube files in the direcotry.
 
-If all is clear , run the following command..
+If all is clear , run the following command:
+
 `minikube start --vm-driver=hyperv --kubernetes-version="v1.10.11" --hyperv-virtual-switch="Primary Virtual Switch" --memory 2048`
 
-if it ra correclty the output should be something liek this :
+If it ran correctly, the output should be something like this :
+
 ```
 PS C:\WINDOWS\system32> minikube start --vm-driver=hyperv --kubernetes-version="v1.10.11" --hyperv-virtual-switch="Prima
 ry Virtual Switch" --memory 2048
