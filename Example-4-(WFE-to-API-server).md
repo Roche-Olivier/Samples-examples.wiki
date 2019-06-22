@@ -187,6 +187,108 @@ You will now see the 'body of the page' message on the screen, and
 will show your hello world message.
 
 
+To call the API from this web site we would need use an ajax call. Create a file called `app_base.js` in the `js` folder.
+
+Add the following code to the file:
+
+```
+var app_base = require("./app_base")
+exports.ajax_calls = {
+    get: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
+        return app_base.ajax_base.call('GET', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+    },
+
+    post: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
+        return app_base.ajax_base.call('POST', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+    },
+
+    put: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
+        return app_base.ajax_base.call('PUT', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+    },
+
+    delete: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
+        return app_base.ajax_base.call('DELETE', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+    },
+}
+exports.ajax_base = {
+    call: function (method, context, onDoneFunction, url, token, params, callbackData, additionalHeaders, asyncMethod) {
+        var returnData = new app_base.ajax_obj._ajax_data();
+        returnData.callbackData = callbackData;
+
+        var requestHeaders = (token) ? {
+            Authorization: "Bearer " + token
+        } : {};
+
+        if ((additionalHeaders !== undefined) && (additionalHeaders !== null)) {
+            $.each(additionalHeaders, function (index, headerItem) {
+                for (var attribName in headerItem) {
+                    requestHeaders[attribName] = headerItem[attribName];
+                }
+            });
+        }
+        return $.ajax({
+            async: true,
+            type: method,
+            url: url,
+            headers: requestHeaders,
+            contentType: 'application/json; charset=utf-8',
+            context: context,
+            cache: false,
+            data: params,
+            xhrFields: {
+                withCredentials: true
+            },
+            success: function (data) {
+                returnData.success = true;
+                returnData.errorMessage = data.errorMessage;
+                returnData.data = data;
+                returnData.additionalInfo = data.additionalInfo;
+                onDoneFunction.call(context, returnData);
+            },
+            error: function (jqXhr, textStatus) {
+                var success = false;
+                var errorcode = "-1";
+                var errormessage = "unknown";
+                var errorItem = null;
+                if (jqXhr.responseJSON) {
+                    var error = jqXhr.responseJSON.error;
+                    errorcode = jqXhr.responseJSON.httpStatusCode;
+                    if (error != null) {
+                        errormessage =  error.message;
+                        errorItem = error;
+                    }
+                }
+                returnData.success = success;
+                returnData.error = errorItem;
+                returnData.errorCode = errorcode;
+                returnData.errorMessage = errormessage;
+                onDoneFunction.call(context, returnData);
+            }
+        });
+    }
+}
+exports.ajax_obj = {
+    _ajax_data: function () {
+        var success = false;
+        var httpStatusCode = 0;
+        var errorMessage = "";
+        var data = {};
+        var count = 0;
+        var additionalInfo = "";
+        var callbackData = null;
+    },
+}
+```
+
+This will handle the ajax calls.
+
+
+
+
+
+
+
+
 
 ***
 
