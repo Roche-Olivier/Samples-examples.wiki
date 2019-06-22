@@ -1,20 +1,47 @@
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
 
-Docker desktop needs to be installed and a working version of docker running.
+'Docker desktop' needs to be installed.
+The docker daemon should be running , check this with the following command.
 
-Then do the following
+`> docker version`
 
-In your Hyper-V manager, open the Virtual switch manager, and add the following
+Your output should look something like this if it was set up correctly
+```
+C:\WINDOWS\system32>docker version
+Client: Docker Engine - Community
+ Version:           18.09.2
+ API version:       1.39
+ Go version:        go1.10.8
+ Git commit:        6247962
+ Built:             Sun Feb 10 04:12:31 2019
+ OS/Arch:           windows/amd64
+ Experimental:      false
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          18.09.2
+  API version:      1.39 (minimum version 1.12)
+  Go version:       go1.10.6
+  Git commit:       6247962
+  Built:            Sun Feb 10 04:13:06 2019
+  OS/Arch:          linux/amd64
+  Experimental:     false
+```
+
+**Then do the following**
+
+In your Hyper-V manager, open the Virtual switch manager, and add the following VPS
 
 > Primary Virtual Switch
 
 > External network
 
-Now you have a new network called Primary Virtual Switch
+Now you have a new network called `Primary Virtual Switch`
 
-Make sure Kubernetes is not running on your Docker desktop app, and then check your folders if there is no ~/.minikube files in the direcotry.
+Make sure Kubernetes is not running on your Docker desktop app, and then check your folders if there is no c:\Users\{username}\.minikube files in the directory. (~/.minikube ). If there are delete them.
 
-If all is clear , run the following command:
+
+If all conditions are met , run the following command:
 
 `minikube start --vm-driver=hyperv --kubernetes-version="v1.10.11" --hyperv-virtual-switch="Primary Virtual Switch" --memory 2048`
 
