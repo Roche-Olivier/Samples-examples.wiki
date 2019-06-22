@@ -122,25 +122,86 @@ In your index.js file add the following line at the top
 We will use this as a static value that we can append API versions and endpoints to.
 Now that we have the url of the api , lets add a page that the site will open in stead of just sending a response.
 
+Lets create a folder structure that the pages will reside in.
+
+Under the main application folder create a folder called `content`
+Under the `content` folder create the following folders, `css`, `images`, `js`, `pages`
+
+In your `pages` folder, create a new file called `index.html`
 
 
+We have the index file now but there is nothing in it , we can leave that for now , lets update the index.js file to be able to view this new file we created.
+
+We need to add a couple of packages to view html pages. The first one is `path`
+
+In the command line under your main application folder type in the following command
+
+`> npm install path`
+
+We now have path to work with , and this will allow us to reach the index.html file.
 
 
+Update your index.js file as follows:
+```
+process.env.API_URI = 'http://localhost:3101'
 
+console.log("hello world")
+const express = require('express')
+const path = require('path')
+const app = express()
 
+app.get('/', function (req, res) {
+  res.send('Hello World')
+})
+ 
+app.get('/api-interact/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
 
+app.listen(3102)
+```
 
+We have added the path package and can ow use it to view the page.
 
+Open your `index.html` page and update it as follows:
+```
+<html>
 
+<head>
+</head>
 
+<body>
+    body of the page
+</body>
 
+</html>
+```
 
-
-
-
+We can now save all the open files and run the application again.
 Try the following url in your browser
 
 `> http://localhost:3102/api-interact`
+
+You will now see the body of the page messgae on the screen.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 This will return a json object for some application to consume.
 > {"success":true,"httpStatusCode":200,"data":"read all item"}
