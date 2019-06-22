@@ -1,1 +1,0 @@
-Example 2 (Simple web front end server)
