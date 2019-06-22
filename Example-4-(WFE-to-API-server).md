@@ -325,26 +325,7 @@ You will see an error in the dev tools on the page , and it reads like this :
 
 This means the API site does not have CORS enabled.
 
-We will work with cord in the next lesson on enabling cross domain calls with WFE and API sites.
-
-
-
-
-
-
-
-
-
-***
-
-
-
-
-
-
-
-
-
+We will work with CORS in the next lesson on enabling cross domain calls with WFE and API sites.
 
 
 
