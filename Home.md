@@ -1,6 +1,12 @@
 ### Welcome to the Examples wiki!
+
 ##### NodeJs examples
+
 [Example 1 (NodeJs Installation)](https://github.com/Roche-Olivier/Examples/wiki/Example-1-(NodeJs-Installation))
+
+[Example 2 (Simple WFE server)](https://github.com/Roche-Olivier/Examples/wiki/Example-2-(Simple-WFE-server))
+
+[Example 3 (Simple API server)](https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server))
 
 ##### Electron examples
 [Example 1 (Hello world)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1-(Hello-world))
