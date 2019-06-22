@@ -192,27 +192,27 @@ To call the API from this web site we would need use an ajax call. Create a file
 Add the following code to the file:
 
 ```
-var app_base = require("./app_base")
-exports.ajax_calls = {
+
+var ajax_calls = {
     get: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
-        return app_base.ajax_base.call('GET', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+        return ajax_base.call('GET', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
     },
 
     post: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
-        return app_base.ajax_base.call('POST', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+        return ajax_base.call('POST', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
     },
 
     put: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
-        return app_base.ajax_base.call('PUT', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+        return ajax_base.call('PUT', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
     },
 
     delete: function (context, onDoneFunction, url, token, params, callbackData, additionalHeaders) {
-        return app_base.ajax_base.call('DELETE', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
+        return ajax_base.call('DELETE', context, onDoneFunction, url, token, params, callbackData, additionalHeaders);
     },
 }
-exports.ajax_base = {
+var ajax_base = {
     call: function (method, context, onDoneFunction, url, token, params, callbackData, additionalHeaders, asyncMethod) {
-        var returnData = new app_base.ajax_obj._ajax_data();
+        var returnData = new ajax_obj._ajax_data();
         returnData.callbackData = callbackData;
 
         var requestHeaders = (token) ? {
@@ -233,6 +233,7 @@ exports.ajax_base = {
             headers: requestHeaders,
             contentType: 'application/json; charset=utf-8',
             context: context,
+            crossDomain : true,
             cache: false,
             data: params,
             xhrFields: {
@@ -245,10 +246,10 @@ exports.ajax_base = {
                 returnData.additionalInfo = data.additionalInfo;
                 onDoneFunction.call(context, returnData);
             },
-            error: function (jqXhr, textStatus) {
+            error: function (jqXhr, textStatus, errorThrown) {
                 var success = false;
                 var errorcode = "-1";
-                var errormessage = "unknown";
+                var errormessage = textStatus;
                 var errorItem = null;
                 if (jqXhr.responseJSON) {
                     var error = jqXhr.responseJSON.error;
@@ -267,7 +268,7 @@ exports.ajax_base = {
         });
     }
 }
-exports.ajax_obj = {
+var ajax_obj = {
     _ajax_data: function () {
         var success = false;
         var httpStatusCode = 0;
@@ -278,9 +279,46 @@ exports.ajax_obj = {
         var callbackData = null;
     },
 }
+
 ```
 
 This will handle the ajax calls.
+Now add jquery to the page header and the  `app_base.js` file you have just created
+
+Your header in the page should look like this :
+```
+<head>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"
+        integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="/js/app_base.js"></script>
+</head>
+```
+
+
+in the body of the page we would like to add a cal now to the API.
+This is accomplished by calling the ajax caller and passing the url you would like to call
+
+Your script part of the body should look like this now 
+```
+    <script>
+        var url = 'http://localhost:3101/ex1/api/v1/item/'
+        ajax_calls.get(this, callresults, url, null, null, null, null)
+        function callresults(results) {
+            console.log(results)
+            alert('done')
+        }
+    </script>
+```
+ 
+To access the js files in the relevant folder you need to specify to the server what the path is.
+Edit your `index.js` file to include the following paths 
+```
+app.use('/css/', express.static(path.join(__dirname, '/content/css')));
+app.use('/images/', express.static(path.join(__dirname, '/content/images')));
+app.use('/js/', express.static(path.join(__dirname, '/content/js')));
+```
+Save all the files and run the application.
+
 
 
 
@@ -304,14 +342,5 @@ This will handle the ajax calls.
 
 
 
-
-
-
-
-
-
-
-This will return a json object for some application to consume.
-> {"success":true,"httpStatusCode":200,"data":"read all item"}
 
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
