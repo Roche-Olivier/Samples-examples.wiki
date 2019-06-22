@@ -1,16 +1,16 @@
 ### Welcome to the Examples wiki!
 
-##### Getting started
+##### Installations
 
 [NodeJs installation](https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation)
-
-[Basics](https://github.com/Roche-Olivier/Examples/wiki/Basics)
 
 [Docker installation](https://github.com/Roche-Olivier/Examples/wiki/Docker-installation)
 
 [Kubernetes installation](https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-installation)
 
+##### Getting started
 
+[Basics](https://github.com/Roche-Olivier/Examples/wiki/Basics)
 
 ##### NodeJs examples
 
