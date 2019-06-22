@@ -115,6 +115,25 @@ The page will return 'hello world' as well , and that's the express server handl
 
 Now that we have the basic express server set up lets set up some interaction with the api site.
 
+In your index.js file add the following line at the top
+
+`process.env.API_URI = 'http://localhost:3101'`
+
+We will use this as a static value that we can append API versions and endpoints to.
+Now that we have the url of the api , lets add a page that the site will open in stead of just sending a response.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
