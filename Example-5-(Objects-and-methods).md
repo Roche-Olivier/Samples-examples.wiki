@@ -1,0 +1,1 @@
+Example 5 (Objects and methods)
