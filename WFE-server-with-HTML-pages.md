@@ -1,0 +1,1 @@
+WFE server with HTML pages
