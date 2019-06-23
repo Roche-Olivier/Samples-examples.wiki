@@ -1,9 +1,10 @@
 * <a href="https://github.com/Roche-Olivier/Examples/wiki"><b>Home</b></a> 
 * <b>Installations</b>
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation"><b>Node</b></a> 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/Docker-installation"><b>Docker</b></a> 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation"><b>Kubernetes</b></a> 
-** Special:RecentChanges|Recent changes
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation">Node</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Docker-installation">Docker</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation">Kubernetes</a> 
+* <b>Getting started</b>
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Basics">Basics</a> 
 ** http://www.mediawiki.org | MediaWiki home
 * new heading
 ** portal-url|portal
