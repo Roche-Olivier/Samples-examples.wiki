@@ -74,5 +74,5 @@ on the command line in your project root folder.
 
 This will show 'hello world' on the output and then end the application.
 
-
+You now have a working node application.
 
