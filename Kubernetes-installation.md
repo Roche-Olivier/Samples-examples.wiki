@@ -51,6 +51,19 @@ Now you have a new network called `Primary Virtual Switch`
 
 ![VPS Setup](https://github.com/Roche-Olivier/Examples/blob/master/Examples/Images/vps_Setup.png "VPS Setup")
 
+
+***
+
+**Downloading and installing minikube**
+
+Download minikube and save it to a relevant folder, then rename this file to minikube.exe, add the directory to your path.
+
+
+
+***
+
+**Creating the VM that will run minikube**
+
 We will now create a new VM called minikube , that will run kubernetes v1.10.11 and use the vitual switch "Primary Virtual Switch" as its networking interface.
 
 `minikube start --vm-driver=hyperv --kubernetes-version="v1.10.11" --hyperv-virtual-switch="Primary Virtual Switch" --memory 2048`
