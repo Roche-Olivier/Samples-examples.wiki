@@ -6,7 +6,7 @@
 
 [Docker installation](https://github.com/Roche-Olivier/Examples/wiki/Docker-installation)
 
-[Kubernetes-minikube installation](https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-installation)
+[Kubernetes-minikube installation](https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation)
 
 ##### Getting started
 
