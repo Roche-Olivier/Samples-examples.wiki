@@ -15,7 +15,7 @@ For the web server we will use `express`.
 
 For the NPM package details you can visit the site:
 
-`> https://www.npmjs.com/package/express`
+> https://www.npmjs.com/package/express
 
 
 In the project root folder run the following command  : 
