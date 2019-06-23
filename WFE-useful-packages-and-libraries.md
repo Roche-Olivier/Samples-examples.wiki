@@ -52,9 +52,11 @@ Lets add the reference to our css file as well. We can use this later to overrid
 Create a file called `app_base.css` in your `content > css` folder.
  
 
-When we have added all the relevant files etc, our header should look like this
+When we have added all the relevant files etc, our `index.html` page should look like this
 
 ```
+<html>
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -75,6 +77,15 @@ When we have added all the relevant files etc, our header should look like this
     <script type="text/javascript" src="/js/app_base.js"></script>
     <link rel="stylesheet" href="/css/app_base.css">
 </head>
+
+<body>
+    Hello to my static page...
+    <script>
+        console.log("This is the console log")
+    </script>
+</body>
+
+</html>
 ```
 
 
