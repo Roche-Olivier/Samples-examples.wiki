@@ -1,10 +1,14 @@
 * <a href="https://github.com/Roche-Olivier/Examples/wiki"><b>Home</b></a> 
+
 * <b>Installations</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation">Node</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Docker-installation">Docker</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation">Kubernetes</a> 
+
 * <b>Getting started</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Basics">Basics</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Initializing-a-node-project">Initializing a node project</a> 
+
 * <b>NodeJs</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-2-(Simple-WFE-server)">WFE server</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server)">API server</a> 
