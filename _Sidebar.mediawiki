@@ -1,5 +1,8 @@
 * <a href="https://github.com/Roche-Olivier/Examples/wiki"><b>Home</b></a> 
-** mainpage|mainpage
+** <b>Installations</b>
+*** sdf
+*** sdf
+*** sdf
 ** Special:RecentChanges|Recent changes
 ** http://www.mediawiki.org | MediaWiki home
 * new heading
