@@ -1,4 +1,4 @@
-* navigation
+* <b>Home</b>
 ** mainpage|mainpage
 ** Special:RecentChanges|Recent changes
 * new heading
