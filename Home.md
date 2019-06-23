@@ -2,40 +2,17 @@
 
 ##### Installations
 
-[NodeJs installation](https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation)
-
-[Docker installation](https://github.com/Roche-Olivier/Examples/wiki/Docker-installation)
-
-[Kubernetes-minikube installation](https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation)
+How to get up and running and how to install all the part we will need throughout this course
 
 ##### Getting started
 
-[Basics](https://github.com/Roche-Olivier/Examples/wiki/Basics)
+The basics you need to know about
 
 ##### NodeJs examples
 
-
-[Example 2 (Simple WFE server)](https://github.com/Roche-Olivier/Examples/wiki/Example-2-(Simple-WFE-server))
-
-[Example 3 (Simple API server)](https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server))
-
-[Example 4 (WFE to API server)](https://github.com/Roche-Olivier/Examples/wiki/Example-4-(WFE-to-API-server))
+Node web front end server and node API server , and how to make them interact
 
 ##### Electron examples
-[Example 1 (Hello world)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1-(Hello-world))
-
-[Example 2 (Logical folder structure)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-2-(Logical-folder-structure))
-
-[Example 3 (Splitting the main file)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-3-(Splitting-the-main-file))
-
-[Example 4 (Renderer and ipc main events)](https://github.com/Roche-Olivier/Examples/wiki/Electron-example-4-(Renderer-and-ipc-main-events))
-
-[Example 5 (Objects and methods)](https://github.com/Roche-Olivier/Examples/wiki/Example-5-(Objects-and-methods))
-
-[Example 6 (Adding jquery to your page)](https://github.com/Roche-Olivier/Examples/wiki/Example-6-(Adding-jquery-to-your-page))
-
-[Example 7 (using npm packages)](https://github.com/Roche-Olivier/Examples/wiki/Example-7-(using-npm-packages))
-
-
+How ho create your first electron app and some more gory details
 
 
