@@ -10,12 +10,10 @@
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server)">API server</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-4-(WFE-to-API-server)">WFE to API server</a> 
 * <b>Electron</b>
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/Basics">Basics</a> 
-
-
-** http://www.mediawiki.org | MediaWiki home
-* new heading
-** portal-url|portal
-** http://www.mediawiki.org|MediaWiki home
-
-
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1-(Hello-world)">Hello world</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Electron-example-2-(Logical-folder-structure)">Logical folder structure</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Electron-example-3-(Splitting-the-main-file)">Splitting the main file</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Electron-example-4-(Renderer-and-ipc-main-events)">Renderer and ipc main events</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-5-(Objects-and-methods)">Objects and methods</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-6-(Adding-jquery-to-your-page)">Adding jQuery</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-7-(using-npm-packages)">Using NPM packages</a> 
