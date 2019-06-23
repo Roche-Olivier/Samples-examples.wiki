@@ -1,4 +1,4 @@
-* <b>Home</b> https://github.com/Roche-Olivier/Examples/wiki
+* <a href="https://github.com/Roche-Olivier/Examples/wiki"><b>Home</b></a> 
 ** mainpage|mainpage
 ** Special:RecentChanges|Recent changes
 ** http://www.mediawiki.org | MediaWiki home
