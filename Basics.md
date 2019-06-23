@@ -8,3 +8,9 @@ ALWAYS create a `README.md` file in your application root folder , so that the n
 
 Then we always need to initialize a node project.
 
+> Create a git ignore file
+
+Be sure to create a git ignore file to that all the binaries does not get checked in , only the source.
+
+
+
