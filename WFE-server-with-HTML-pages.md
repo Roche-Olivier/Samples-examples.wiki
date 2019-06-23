@@ -32,13 +32,12 @@ Create a folder structure that looks like this under your main application folde
 ``` 
 +-- application_folder
 |   +-- content
-|      +-- content
-|         +-- css
-|         +-- images
-|         +-- js
-|            +-- app_base.js
-|         +-- pages
-|            +-- index.html
+|      +-- css
+|      +-- images
+|      +-- js
+|         +-- app_base.js
+|      +-- pages
+|         +-- index.html
 |   +-- node_modules
 |   +-- index.js
 |   +-- package-lock.json
@@ -51,7 +50,7 @@ Create a folder structure that looks like this under your main application folde
 
 **Setting up the server to find the HTML pages**
 
-Change your index.js file to look like this.
+Change your `index.js` file to look like this.
 ```
 const express = require('express')
 const path = require('path')
@@ -69,7 +68,32 @@ app.listen(3100)
 
 This shows the express server where all the files is that you will need to render the web page.
 
+In other words it resolves all the web paths to paths on the file system.
+
+
 **Adding content to the HTML page**
+
+Open the `index.html` file under the pages folder and add the following code to the page.<br>
+```
+<html>
+<head>
+    <script type="text/javascript" src="/js/app_base.js"></script>
+</head>
+<body>
+    Hello to my static page...
+    <script>
+        console.log("This is the console log")
+    </script>
+</body>
+</html>
+```
+
+We now have a static HTML page with a reference to a js file and some script part added to it. This is not being used , just to show where things will come.
+
+
+Save the files and run the application.
+
+[How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
