@@ -43,8 +43,8 @@ Save the file and run the application.
 
 [How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
-> The console output will still be 'hello world' but the application does not end.
-> It sits in a wait status listening on port 3100 for any HTTP traffic.
+The console output will still be 'hello world' but the application does not end.<br/>
+It sits in a wait status listening on port 3100 for any HTTP traffic.
 
 Open your browser and navigate to the following page: HTTP://localhost:3100/
 
