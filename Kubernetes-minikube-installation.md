@@ -28,6 +28,10 @@ Now you have a new network called `Primary Virtual Switch`
 
 **Downloading and installing minikube**
 
+The page:<br>
+> https://github.com/kubernetes/minikube/releases
+
+The exe<br>
 > https://storage.googleapis.com/minikube/releases/v1.1.1/minikube-windows-amd64.exe
 
 Download minikube for windows and save it.
