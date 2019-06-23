@@ -6,34 +6,7 @@
 **Checks**
 * Make sure there is no .minikube file in the path : c:\Users\\{username}\.minikube (~/.minikube )
 * Kubernetes is not started via your desktop app 'Docker desktop'
-
-
-The docker daemon should be running , check this with the following command.
-
-`> docker version`
-
-Your output should look something like this if it was set up correctly
-```
-C:\WINDOWS\system32>docker version
-Client: Docker Engine - Community
- Version:           18.09.2
- API version:       1.39
- Go version:        go1.10.8
- Git commit:        6247962
- Built:             Sun Feb 10 04:12:31 2019
- OS/Arch:           windows/amd64
- Experimental:      false
-
-Server: Docker Engine - Community
- Engine:
-  Version:          18.09.2
-  API version:      1.39 (minimum version 1.12)
-  Go version:       go1.10.6
-  Git commit:       6247962
-  Built:            Sun Feb 10 04:13:06 2019
-  OS/Arch:          linux/amd64
-  Experimental:     false
-```
+* The docker daemon is running.
 
 
 ***
@@ -43,9 +16,8 @@ Server: Docker Engine - Community
 
 In your 'Hyper-V Manager', open the Virtual switch manager, and add the following VPS
 
-> Primary Virtual Switch
-
-> External network
+* Primary Virtual Switch
+* External network
 
 Now you have a new network called `Primary Virtual Switch`
 
@@ -56,8 +28,9 @@ Now you have a new network called `Primary Virtual Switch`
 
 **Downloading and installing minikube**
 
-Download minikube and save it to a relevant folder,
+> https://storage.googleapis.com/minikube/releases/v1.1.1/minikube-windows-amd64.exe
 
+Download minikube for windows and save it.
 
 Save the file to a relevant folder for example 'C:\Program Files (x86)\Kubernetes\Minikube'. ( Create your own path , this does not have to be the path its is merely an example )
 
