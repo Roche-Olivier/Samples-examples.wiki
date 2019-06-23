@@ -1,5 +1,4 @@
-### Welcome to the Examples wiki!
-
+### Welcome to the Examples wiki ( on Windows 10 )
 ##### Installations
 
 How to get up and running and how to install all the part we will need throughout this course
