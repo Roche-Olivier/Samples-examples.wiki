@@ -1,20 +1,30 @@
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
 
+**Initialize the application**
+
 [Initialize the application...](https://github.com/Roche-Olivier/Examples/wiki/Initializing-a-node-project)
 
-Now that we have a working node application , we can start adding more packages to the application to make it the application type we desire. We will be creating a web application , so we need a web server to handle http request.
+**How to add a web server to the application**
 
-For the web server we will use express.
-For the npm package details you can visit the site @
+Now that we have a working node application , we can start adding more packages to the application to make it the application type we desire. We will be creating a web application , so we need a web server to handle HTTP requests.
+
+
+For the web server we will use `express`.
+
+
+For the NPM package details you can visit the site:
 
 `> https://www.npmjs.com/package/express`
 
 
-In the main application directory run the following command  : 
+In the project root folder run the following command  : 
 
 `> npm install express`
 
 This will install the express package so we can use it.
+
+
+**Adding express web server to your index file**
 
 
 Open your `index.js` file and change the code to be the following:
