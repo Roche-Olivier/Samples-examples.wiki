@@ -1,7 +1,7 @@
 * <b>Home</b> https://github.com/Roche-Olivier/Examples/wiki
 ** mainpage|mainpage
 ** Special:RecentChanges|Recent changes
-** http://www.mediawiki.org|MediaWiki home
+** http://www.mediawiki.org | MediaWiki home
 * new heading
 ** portal-url|portal
 ** http://www.mediawiki.org|MediaWiki home
