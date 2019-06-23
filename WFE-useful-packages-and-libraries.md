@@ -43,7 +43,7 @@ For the purpose of this tutorial i am going to use the CDN references to the lib
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js" integrity="sha256-4iQZ6BVL4qNKlQ27TExEhBN1HFPvAvAMbFavKKosSWQ=" crossorigin="anonymous"></script>
 ```
 
-Add all those libraries to your `head` of the index.html file
+Add all those libraries to your `head` of the `index.html` file
 ```
 <head>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"
@@ -60,6 +60,9 @@ Add all those libraries to your `head` of the index.html file
     <script type="text/javascript" src="/js/app_base.js"></script>
 </head>
 ```
+
+
+
 
 
 
