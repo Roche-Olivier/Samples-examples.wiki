@@ -49,7 +49,7 @@ In your 'Hyper-V Manager', open the Virtual switch manager, and add the followin
 
 Now you have a new network called `Primary Virtual Switch`
 
-
+![VPS Setup](https://github.com/Roche-Olivier/Examples/blob/master/Examples/Images/vps_Setup.png "VPS Setup")
 
 We will now create a new VM called minikube , that will run kubernetes v1.10.11 and use the vitual switch "Primary Virtual Switch" as its networking interface.
 
