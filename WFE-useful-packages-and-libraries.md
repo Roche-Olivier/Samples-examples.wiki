@@ -11,6 +11,14 @@ Add the relevant folder structure to your application <br>
 [How to add pages and folders...](https://github.com/Roche-Olivier/Examples/wiki/WFE-server-with-HTML-pages)
 
 
+**Relevant packages to add**
+
+* jQuery
+* Bootstrap
+* Knockout
+
+
+
 
 
 Save the files and run the application.
