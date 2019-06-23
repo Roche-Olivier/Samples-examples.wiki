@@ -1,1 +1,0 @@
-Node, Electron, Docker and Kubernetes
