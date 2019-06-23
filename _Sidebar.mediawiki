@@ -13,6 +13,7 @@
 * <b>NodeJs</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Basic-WFE-server">Basic WFE server</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-server-with-HTML-pages">WFE server with pages</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-useful-packages-and-libraries">WFE useful packages and libraries</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server)">API server</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-4-(WFE-to-API-server)">WFE to API server</a> 
 * <b>Electron</b>
