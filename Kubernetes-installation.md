@@ -56,8 +56,29 @@ Now you have a new network called `Primary Virtual Switch`
 
 **Downloading and installing minikube**
 
-Download minikube and save it to a relevant folder, then rename this file to minikube.exe, add the directory to your path.
+Download minikube and save it to a relevant folder,
 
+
+Save the file to a relevant folder for example 'C:\Program Files (x86)\Kubernetes\Minikube'. ( Create your own path , this does not have to be the path its is merely an example )
+
+Rename the file to `minikube.exe`
+
+Now add this directory to your path.
+
+![Class path](https://github.com/Roche-Olivier/Examples/blob/master/Examples/Images/class_path.png "Class path")
+
+
+To test that the minikube command is working correctly , open a command prompt and type the following command
+
+`> minikube version`
+
+You should get the version number back like this
+```
+PS C:\WINDOWS\system32> minikube version
+minikube version: v1.1.1
+```
+
+minikube is now ready to be used, but we first need to set up the VM to integrate to kubernetes
 
 
 ***
