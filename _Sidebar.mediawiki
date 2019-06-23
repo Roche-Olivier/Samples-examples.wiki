@@ -1,8 +1,8 @@
 * <a href="https://github.com/Roche-Olivier/Examples/wiki"><b>Home</b></a> 
-** <b>Installations</b>
-*** sdf
-*** sdf
-*** sdf
+* <b>Installations</b>
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation"><b>Node</b></a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Docker-installation"><b>Docker</b></a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation"><b>Kubernetes</b></a> 
 ** Special:RecentChanges|Recent changes
 ** http://www.mediawiki.org | MediaWiki home
 * new heading
