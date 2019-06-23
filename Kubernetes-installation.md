@@ -4,7 +4,7 @@
 * 'Docker desktop' needs to be installed.
 
 **Checks**
-* Make sure there is no .minikube file in the path : c:\Users\{username}\.minikube (~/.minikube )
+* Make sure there is no .minikube file in the path : c:\Users\\{username}\.minikube (~/.minikube )
 * Kubernetes is not started via your desktop app 'Docker desktop'
 
 
