@@ -51,6 +51,25 @@ Create a folder structure that looks like this under your main application folde
 
 **Setting up the server to find the HTML pages**
 
+Change your index.js file to look like this.
+```
+const express = require('express')
+const path = require('path')
+const app = express()
+
+app.use('/css/', express.static(path.join(__dirname, '/content/css')));
+app.use('/images/', express.static(path.join(__dirname, '/content/images')));
+app.use('/js/', express.static(path.join(__dirname, '/content/js')));
+
+app.get('/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
+app.get('/home/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
+
+app.listen(3100)
+```
+
+This shows the express server where all the files is that you will need to render the web page.
+
+**Adding content to the HTML page**
 
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
