@@ -13,10 +13,10 @@ Add the relevant folder structure to your application <br>
 
 **Relevant packages to add**
 
-* jQuery
-* Bootstrap
-* Knockout
-
+* jQuery - DOM elements and page
+* Bootstrap - Used for styling the applications
+* Knockout - binding observables
+* moment - anything time related
 
 
 
