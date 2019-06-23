@@ -1,8 +1,8 @@
-[Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
+[Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
 
 **Initialize the application**
 
-[Initialize the application...](https://github.com/Roche-Olivier/Examples/wiki/Initializing-a-node-project)
+[How to initialize...](HTTP://github.com/Roche-Olivier/Examples/wiki/Initializing-a-node-project)
 
 **How to add a web server to the application**
 
@@ -41,14 +41,13 @@ app.listen(3100)
 
 Save the file and run the application.
 
-Run the application in the main application directory with the following command  : 
+[How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
-`> npm start`
+The console output will still be 'hello world' but the application does not end.
+It sits in a wait status listening on port 3100 for any HTTP traffic.
 
-The console output will still be 'hello world' but the application does not end , it sits in a wait status listening on port 3100 for any http traffic.
-
-Open your browser and navigate to the following page: http://localhost:3100/
+Open your browser and navigate to the following page: HTTP://localhost:3100/
 
 The page will return 'hello world' as well , and that's the express server handling that.
 
-[Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
+[Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
