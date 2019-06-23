@@ -23,9 +23,33 @@ In the project root folder run the following command :
 
 `> npm install path`
 
+We now have the path package to work with in our application. Lets create the folder structure next to keep the server separate from the client code.
 
 
 **Creating a folder structure for a WFE application**
+
+Create a folder structure that looks like this under your main application folder.<br>
+``` 
++-- application_folder
+|   +-- content
+|      +-- content
+|         +-- css
+|         +-- images
+|         +-- js
+|            +-- app_base.js
+|         +-- pages
+|            +-- index.html
+|   +-- node_modules
+|   +-- index.js
+|   +-- package-lock.json
+|   +-- package.json
+|   +-- README.md
+```
+
+> Create the files and the folders , some of the files and folders will be there already
+
+
+**Setting up the server to find the HTML pages**
 
 
 
