@@ -87,6 +87,8 @@ minikube is now ready to be used, but we first need to set up the VM to integrat
 
 We will now create a new VM called minikube , that will run kubernetes v1.10.11 and use the vitual switch "Primary Virtual Switch" as its networking interface.
 
+Type in the following command on an administrator privileged power-shell window
+
 `minikube start --vm-driver=hyperv --kubernetes-version="v1.10.11" --hyperv-virtual-switch="Primary Virtual Switch" --memory 2048`
 
 
@@ -115,7 +117,6 @@ You can now open your dashboard by typing the following command:
 This will open a web page with your Kubernetes cluster
 
 
-**NB.Make sure the Kubernetes is not started on the docker desktop app**
 
 [Back to the home page...](https://github.com/Roche-Olivier/Examples/wiki)
 
