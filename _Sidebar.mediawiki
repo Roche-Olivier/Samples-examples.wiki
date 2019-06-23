@@ -3,7 +3,7 @@
 * <b>Installations</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/NodeJs-installation">Node</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Docker-installation">Docker</a> 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation">Kubernetes</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Kubernetes-minikube-installation">Kubernetes minikube</a> 
 
 * <b>Getting started</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Basics">Basics</a> 
