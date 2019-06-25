@@ -20,6 +20,10 @@
 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-site-:-Setup-and-folder-structure">API server: Setup and folder structure</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-server-:-Adding-routing">API server: Routing</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-server-:-Routing-with-parameters">API server: Routing with params</a> 
+
+
+
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Server-swagger-setup">API server:  Adding swagger</a> 
 
 
