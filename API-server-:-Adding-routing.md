@@ -4,7 +4,7 @@ We have a folder structure and a nice main page now , lets start adding some API
 
 In your index.js file add the following:
 ```
-var api_routes = require('./api/routes/api_routes');
+var api_routes = require('./api/routes/app_route');
 api_routes(app);
 ```
 
