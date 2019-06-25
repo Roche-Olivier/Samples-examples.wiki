@@ -16,6 +16,9 @@ Add the relevant folder structure to your application <br>
 Add the relevant libraries to your index.html page <br>
 [How to add libraries to the header...](https://github.com/Roche-Olivier/Examples/wiki/WFE-useful-packages-and-libraries)
 
+**Using the libraries**
+
+Now that we have the libraries in our header they will load whenever the page loads. We can utilize them to create almost anything on the page. Lets take alook at a very basic example.
 
 
 
