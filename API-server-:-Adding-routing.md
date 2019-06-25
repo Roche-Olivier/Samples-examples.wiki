@@ -19,7 +19,7 @@ Open the `routes.js` file under your  `api > routes` folder.
 
 Add the following code to the routes file:
 ```
-var controller = require('../controllers/api_controller');
+var controller = require('../controllers/app_controller');
 module.exports = function (webserver) {
     webserver.route('/api/v1/items')
         .get(controller.read_all__items);
@@ -39,6 +39,8 @@ Lets create the controller file now.<br>
 Open your app_controller.js file and add the following code:
 ```
 var _httpresultwrapper = require('../infrastructure/httphandler');
+var bll = require('../bll/app_bll');
+
 exports.read_all__items= function (req, res) {
     bll.read_all__items(req, function (jsonResult, haserror, code) {
         _httpresultwrapper(res, jsonResult, haserror, code);
@@ -90,7 +92,10 @@ Save the files and run the application.
 
 [How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
-Open your browser and navigate to the following page: HTTP://localhost:3100/
+Open your browser and navigate to the following page: HTTP://localhost:3100/api/v1/items
+
+You will see the following response on your screen as json<br>
+`{"success":true,"httpStatusCode":200,"data":"read all item"}`
 
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
