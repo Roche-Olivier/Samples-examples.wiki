@@ -48,11 +48,13 @@ Save the files and run the application.
 
 [How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
-You should see your page like this : 
+Your index.html file should look like tihs now.
 
 ![WFE_with_bootstrap](https://github.com/Roche-Olivier/Examples/blob/master/Examples/Images/wfe_with_bootstrap.png "WFE_with_bootstrap")
 
+For further information on bootstrap here is the documentation
 
+> https://getbootstrap.com/docs/4.0/getting-started/introduction/
 
 
 
