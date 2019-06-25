@@ -30,6 +30,19 @@ Lets take alook at a very basic example.
 > jQuery is a fast, small, and feature-rich JavaScript library. It makes things like HTML document traversal and manipulation, event handling, animation, and Ajax much simpler with an easy-to-use API that works across a multitude of browsers. With a combination of versatility and extensibility, jQuery has changed the way that millions of people write JavaScript.
 
 Lets take a look at a very basic example<br>
+We want to monitor when the DOM is ready , and then display a meesage that the docuet is rady:
+
+Open you index.html file and change the scrpt part to the following:
+```
+    <script>
+        $(document).ready(function () {
+            console.log("ready!");
+            console.log("This is the console log")
+        });
+    </script>
+```
+
+
 
 ***
 
@@ -66,7 +79,7 @@ Save the files and run the application.
 
 [How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
-Your index.html file should look like tihs now.
+The page of the site would look like this now.
 
 ![WFE_with_bootstrap](https://github.com/Roche-Olivier/Examples/blob/master/Examples/Images/wfe_with_bootstrap.png "WFE_with_bootstrap")
 
