@@ -57,45 +57,78 @@ Create a folder structure that looks like this under your main application folde
 
 For an API site we would at least have a nice front end and a navigator to show the swagger end points.
 
-Change your `index.js` file to look like this.
-```
-const express = require('express')
-const path = require('path')
-const app = express()
-
-app.use('/css/', express.static(path.join(__dirname, '/content/css')));
-app.use('/images/', express.static(path.join(__dirname, '/content/images')));
-app.use('/js/', express.static(path.join(__dirname, '/content/js')));
-
-app.get('/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
-app.get('/home/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
-
-app.listen(3101)
-```
-
-This shows the express server where all the files is that you will need to render the web page.
-
-In other words it resolves all the web paths to paths on the file system.
-
-
-**Adding content to the HTML page**
-
-Open the `index.html` file under the pages folder and add the following code to the page.<br>
+Change your `index.html` file to look like this.
 ```
 <html>
 <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello world</title>
+    <script type="text/javascript" src="/js/jquery-3.4.1.min.js"></script>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="/js/knockout-min.js"></script>
+    <script type="text/javascript" src="/js/moment.min.js"></script>
     <script type="text/javascript" src="/js/app_base.js"></script>
+    <link rel="stylesheet" href="/css/app_base.css">
+    <script type="text/javascript" src="/js/pages/app_intialize.js"></script>
 </head>
 <body>
-    Hello to my static page...
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Welcome to the API site 
+                   <small><span data-bind="text: my_observable_field"></span></small>
+                </h5>
+                <p class="card-text">
+                    <div class="jumbotron">
+                        API - template<br>
+                    </div>
+                </p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+    </div>
+
     <script>
-        console.log("This is the console log")
+        var dm
+        $(document).ready(function () {
+            console.log("DOM ready!");
+            dm = new DocumentModel(this);
+            page_load.init_ko()
+            ko.applyBindings(dm);
+            page_load.init_page()
+        });
+        function DocumentModel(hostThisContext) {
+            var self = this;
+            self.hostContext = hostThisContext;
+        }
     </script>
 </body>
 </html>
 ```
 
-We now have a static HTML page with a reference to a js file and some script part added to it. This is not being used , just to show where things will come.
+This will be our main page that shows this is an API site , but has a nice front end so you don't just hit a blank page site.
+
+
+**Adding routes to your API**
+
+Open the `index.html` file under the pages folder and add the following code to the page.<br>
+```
+asdasdasdasd
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 Save the files and run the application.
