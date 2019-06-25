@@ -4,6 +4,7 @@ Lets see how we are going to add a swagger document to the API site
 
 **Adding swagger to your API**
 
+
 Firstly we need to add swagger to our application so we can use the package.
 
 In your application root folder type the following:
