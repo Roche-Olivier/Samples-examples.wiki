@@ -41,6 +41,9 @@ Open you index.html file and change the scrpt part to the following:
         });
     </script>
 ```
+Save the files and run the application.
+
+[How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
 
 
@@ -91,7 +94,7 @@ For further information on bootstrap here is the documentation
 ***
 
 
-**jQuery**
+**Knockout**
 
 
 
