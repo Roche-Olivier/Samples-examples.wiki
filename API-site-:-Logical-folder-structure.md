@@ -58,6 +58,8 @@ If you started with the WFE template you will only need to add the `api` and `sw
 
 We do this to keep the web pages that is served , away from the routes of the API , and the server away from both. This splits the application in functional parts for the application that is grouped together.
 
+We now have a structure for an API site with a UI to greet the developer when they access the API site.
+
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
 
 
