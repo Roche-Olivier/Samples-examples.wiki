@@ -1,5 +1,15 @@
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
 
+
+**Use the WFE template for a quick start to your API site**
+
+> <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/Node/_5_web_server__wfe_template"><b>WFE template</b></span></a> 
+
+
+***
+// OR //
+
+***
 **Initialize the application**
 
 Initialize your application with the relevant info.<br>
@@ -24,14 +34,6 @@ In the project root folder run the following command :
 `> npm install path`
 
 We now have the path package to work with in our application. Lets create the folder structure next to keep the server separate from the client code.
-
-
-***
-
-
-**Use the WFE template for a quick start to your API site**
-
-> <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/Node/_5_web_server__wfe_template"><b>WFE template</b></span></a> 
 
 
 ***
