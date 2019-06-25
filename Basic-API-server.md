@@ -5,36 +5,9 @@
 
 > <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/Node/_5_web_server__wfe_template"><b>WFE template</b></span></a> 
 
+After you have the files locally , you can run the following command to install all the packages in the package.json file<br>
 
-***
-// OR //
-
-***
-**Initialize the application**
-
-Initialize your application with the relevant info.<br>
-[How to initialize...](HTTP://github.com/Roche-Olivier/Examples/wiki/Initializing-a-node-project)
-
-**Add a web server to the application**
-
-Add a `express` web server to your application <br>
-[How to add express...](https://github.com/Roche-Olivier/Examples/wiki/Basic-WFE-server)
-
-
-**Adding 'path'**
-
-We need to add the `path` package to be able to navigate the folders.
-
-For the NPM package details you can visit the site:
-
-> https://www.npmjs.com/package/path
-
-In the project root folder run the following command :
-
-`> npm install path`
-
-We now have the path package to work with in our application. Lets create the folder structure next to keep the server separate from the client code.
-
+`> npm install`
 
 ***
 
