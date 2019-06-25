@@ -118,7 +118,7 @@ Save the files and run the application.
 Open your browser and navigate to the following page: HTTP://localhost:3100/api/v1/items/1
 
 You will see the following response on your screen as json<br>
-`{"success":true,"httpStatusCode":200,"data":"read all item"}`
+`{"success":true,"httpStatusCode":200,"data":"read_an__item"}`
 
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
