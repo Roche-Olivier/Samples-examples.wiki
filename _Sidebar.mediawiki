@@ -18,6 +18,11 @@
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-Template">WFE Template</a> 
 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Basic-API-server">Basic API server</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Server-swagger-setup">API swagger</a> 
+
+
+
+
 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-3-(Simple-API-server)">API server</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Example-4-(WFE-to-API-server)">WFE to API server</a> 
