@@ -29,6 +29,9 @@ module.exports = function (webserver) {
 We have created a route now pointing to a function in the controllers file.
 The route `http://localhost:3100/api/v1/items` will call the `controller.read_all__items()` function
 
+***
+
+
 
 **Creating the controller file**
 
@@ -43,8 +46,24 @@ exports.read_all__items= function (req, res) {
 };
 ```
 
-This is the file the routes method will call , and then we pass this on to the business logic layer to get the values we require.<br>
+Add the following code in the `httphandler.js` file
+```
+module.exports = function (res,jsonResult, haserror, code) {
+    if (haserror) { 
+        res.status(code).type('application/json').json({success: false, httpStatusCode: code, error: { message: jsonResult }});
+    } else {
+        res.status(code).type('application/json').json({success: true, httpStatusCode: code, data: jsonResult });
+    }
+}
+```
+
+This will wrap the results in a specific way , so we can change things in one place if it needs to change.
+
+The controller fil is the file the routes method will call , and then we pass this on to the business logic layer to get the values we require.<br>
 This abstraction leaves the files in clear functional areas.
+
+***
+
 
 **Creating the bll file**
 
