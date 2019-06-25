@@ -52,7 +52,7 @@ Save the files and run the application.
 
 **Bootstrap**
 
-https://getbootstrap.com/docs/4.0/getting-started/introduction/
+> https://getbootstrap.com/docs/4.0/getting-started/introduction/
 
 > Get started with Bootstrap, the world’s most popular framework for building responsive, mobile-first sites, with BootstrapCDN and a template starter page.
 
@@ -86,9 +86,9 @@ The page of the site would look like this now.
 
 ![WFE_with_bootstrap](https://github.com/Roche-Olivier/Examples/blob/master/Examples/Images/wfe_with_bootstrap.png "WFE_with_bootstrap")
 
-For further information on bootstrap here is the documentation
 
-> https://getbootstrap.com/docs/4.0/getting-started/introduction/
+
+
 
 
 ***
