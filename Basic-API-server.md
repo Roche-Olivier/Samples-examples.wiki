@@ -5,51 +5,106 @@
 Initialize your application with the relevant info.<br>
 [How to initialize...](HTTP://github.com/Roche-Olivier/Examples/wiki/Initializing-a-node-project)
 
-**How to add a web server to the application**
+**Add a web server to the application**
 
-Now that we have a working node application , we can start adding more packages to the application to make it the application type we desire. We will be creating a web application , so we need a web server to handle HTTP requests.
+Add a `express` web server to your application <br>
+[How to add express...](https://github.com/Roche-Olivier/Examples/wiki/Basic-WFE-server)
 
 
-For the web server we will use `express`.
+**Adding 'path'**
 
+We need to add the `path` package to be able to navigate the folders.
 
 For the NPM package details you can visit the site:
 
-> https://www.npmjs.com/package/express
+> https://www.npmjs.com/package/path
+
+In the project root folder run the following command :
+
+`> npm install path`
+
+We now have the path package to work with in our application. Lets create the folder structure next to keep the server separate from the client code.
 
 
-In the project root folder run the following command  : 
+**Creating a folder structure for a API application**
 
-`> npm install express`
+Create a folder structure that looks like this under your main application folder.<br>
+``` 
++-- application_folder
+|   +-- api
+|      +-- bll
+|         +-- app_bll.js
+|      +-- controllers
+|         +-- app_controller.js
+|      +-- infrastructure
+|         +-- httphandler.js
+|      +-- routes
+|         +-- app_route.js
+|   +-- content
+|      +-- css
+|      +-- images
+|      +-- js
+|         +-- app_base.js
+|      +-- pages
+|         +-- index.html
+|   +-- node_modules
+|   +-- index.js
+|   +-- package-lock.json
+|   +-- package.json
+|   +-- README.md
+```
 
-This will install the express package so we can use it.
+> Create the files and the folders , some of the files and folders will be there already
 
 
-**Adding express web server to your index file**
+**Setting up the server to find the HTML pages**
 
-
-Open your `index.js` file and change the code to be the following:
+Change your `index.js` file to look like this.
 ```
 const express = require('express')
+const path = require('path')
 const app = express()
- 
-app.get('/', function (req, res) {
-  res.send('Hello World')
-})
- 
+
+app.use('/css/', express.static(path.join(__dirname, '/content/css')));
+app.use('/images/', express.static(path.join(__dirname, '/content/images')));
+app.use('/js/', express.static(path.join(__dirname, '/content/js')));
+
+app.get('/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
+app.get('/home/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
+
 app.listen(3100)
 ```
 
-Save the file and run the application.
+This shows the express server where all the files is that you will need to render the web page.
+
+In other words it resolves all the web paths to paths on the file system.
+
+
+**Adding content to the HTML page**
+
+Open the `index.html` file under the pages folder and add the following code to the page.<br>
+```
+<html>
+<head>
+    <script type="text/javascript" src="/js/app_base.js"></script>
+</head>
+<body>
+    Hello to my static page...
+    <script>
+        console.log("This is the console log")
+    </script>
+</body>
+</html>
+```
+
+We now have a static HTML page with a reference to a js file and some script part added to it. This is not being used , just to show where things will come.
+
+
+Save the files and run the application.
 
 [How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
 
-The console output will still be 'hello world' but the application does not end.<br/>
-It sits in a wait status listening on port 3100 for any HTTP traffic.
-
 Open your browser and navigate to the following page: HTTP://localhost:3100/
 
-The page will return 'hello world' as well.<br>
-But this time it is the express server that sends a response back to the browser.
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
