@@ -5,7 +5,8 @@
 
 > <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/Node/_5_web_server__wfe_template"><b>WFE template</b></span></a> 
 
-After you have the files locally , you can run the following command to install all the packages in the package.json file<br>
+After you have the files locally ,navigate you this application root directory and open a prompt.<br>
+You can run the following command to install all the packages in the package.json file<br>
 
 `> npm install`
 
