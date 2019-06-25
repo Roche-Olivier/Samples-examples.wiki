@@ -53,3 +53,9 @@ Create a folder structure that looks like this under your main application folde
 ```
 
 > Create the files and the folders , some of the files and folders will be used in the later tutorial, but while we are here lets do it, then its done.
+
+We do this to keep the web pages that is served , away from the routes of the API , and the server away from both. This splits the application in functional parts for the application that is grouped together.
+
+[Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
+
+
