@@ -166,6 +166,40 @@ Open your browser and navigate to the following page: HTTP://localhost:3100/
 
 > Moment was designed to work both in the browser and in Node.js.<br> All code should work in both of these environments, and all unit tests are run in both of these environments.<br> Currently the following browsers are used for the ci system: Chrome on Windows XP, IE 8, 9, and 10 on Windows 7, IE 11 on Windows 10, latest Firefox on Linux, and latest Safari on OSX 10.8 and 10.11.<br> If you want to try the sample codes below, just open your browser's console and enter them.
 
+Lets see how this works:
+Change your scripts section of your `index.html` page to look like this<br>
+```
+    <script>
+        var dm
+        $(document).ready(function () {
+            console.log("ready!");
+            console.log("This is the console log")
+
+            dm = new DocumentModel(this);
+            page_load.init_ko()
+            ko.applyBindings(dm);
+
+            var now  = moment(new Date()).format("ddd YYYY-MM-DD");
+            dm.my_observable_field(now)
+        });
+
+        function DocumentModel(hostThisContext) {
+            var self = this;
+            self.hostContext = hostThisContext;
+        }
+        var page_load = {
+            init_ko: function () {
+                dm.my_observable_field = ko.observable()
+            }
+        }
+    </script>
+```
+
+Save the files and run the application.
+
+[How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
+
+Open your browser and navigate to the following page: HTTP://localhost:3100/
 
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
