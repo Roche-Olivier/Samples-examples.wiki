@@ -1,12 +1,9 @@
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
 
 
+There is a ready to go template with all the relevant files in the logical folders.
+You can view the template here.
 
-
-Save the file and run the application.
-
-[How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
-
-Open your browser and navigate to the following page: HTTP://localhost:3100/
+> dfsdf
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
