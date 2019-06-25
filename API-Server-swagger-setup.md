@@ -218,7 +218,7 @@ const app = express()
 // SWAGGER
 //-----------------------------------------------------------------------
 process.env.SWAGGER_FILE='swagger.json'
-process.env.SWAGGER_HOST='http://localhost:3100'
+process.env.SWAGGER_HOST='localhost:3100'
 var pjson = require('./package.json');
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./swagger/' + process.env.SWAGGER_FILE);
@@ -243,6 +243,9 @@ app.use('/pages/', express.static(path.join(__dirname, '/content/pages')));
 
 app.get('/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
 app.get('/home/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
+
+var api_routes = require('./api/routes/app_route');
+api_routes(app);
 
 app.listen(3100)
 ```
