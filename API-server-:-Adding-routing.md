@@ -1,7 +1,7 @@
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
 
 Create a base API site.<br>
-[How to create a base api site...](https://github.com/Roche-Olivier/Examples/wiki/API-site-:-Setup-and-folder-structure)
+[API site : Setup and folder structure](https://github.com/Roche-Olivier/Examples/wiki/API-site-:-Setup-and-folder-structure)
 
 
 ***
