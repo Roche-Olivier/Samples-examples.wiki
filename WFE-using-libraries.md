@@ -74,7 +74,10 @@ One of the libraries is `Bootstrap`, lets take a look how that works. Open your 
     </div>
 
     <script>
-        console.log("This is the console log")
+        $(document).ready(function () {
+            console.log("ready!");
+            console.log("This is the console log")
+        });
     </script>
 </body>
 ```
