@@ -18,7 +18,39 @@ Add the relevant libraries to your index.html page <br>
 
 **Using the libraries**
 
-Now that we have the libraries in our header they will load whenever the page loads. We can utilize them to create almost anything on the page. Lets take alook at a very basic example.
+Now that we have the libraries in our header, they will load whenever the page loads. We can utilize them to create almost anything on the page.<br>
+Lets take alook at a very basic example.
+
+**Bootstrap styling:**
+One of the libraries is `Bootstrap`, lets take a look how that works. Open your `index.html` file and change the body to look like this:
+```
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">
+                    <div class="jumbotron">
+                        Hello to my static page...
+                    </div>
+                </p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log("This is the console log")
+    </script>
+</body>
+```
+Save the files and run the application.
+
+[How to run...](HTTP://github.com/Roche-Olivier/Examples/wiki/Running-a-node-project)
+
+
+
+
 
 
 
