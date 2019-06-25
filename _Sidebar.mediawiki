@@ -18,9 +18,9 @@
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-Template">WFE Template</a> 
 
 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-site-:-Setup-and-folder-structure">API server : Setup and folder structure</a> 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-server-:-Adding-routing">API server : Adding routing</a> 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Server-swagger-setup">API server :  Adding swagger</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-site-:-Setup-and-folder-structure">API server: Setup and folder structure</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-server-:-Adding-routing">API server: Routing</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Server-swagger-setup">API server:  Adding swagger</a> 
 
 
 
