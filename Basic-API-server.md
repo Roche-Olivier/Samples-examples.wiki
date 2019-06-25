@@ -29,18 +29,26 @@ Create a folder structure that looks like this under your main application folde
 |         +-- app_route.js
 |   +-- content
 |      +-- css
+|         +-- app_base.css
+|         +-- bootstrap.min.css
 |      +-- images
 |      +-- js
+|         +-- pages
+|            +-- app_intialize.js
 |         +-- app_base.js
+|         +-- bootstrap.min.js
+|         +-- jquery-3.4.1.min.js
+|         +-- knockout-min.js
+|         +-- moment.min.js
 |      +-- pages
 |         +-- index.html
 |   +-- node_modules
+|   +-- swagger
+|      +-- swagger.json
 |   +-- index.js
 |   +-- package-lock.json
 |   +-- package.json
 |   +-- README.md
-|   +-- swagger
-|      +-- swagger.json
 ```
 
 > Create the files and the folders , some of the files and folders will be used in the later tutorial, but while we are here lets do it, then its done.
