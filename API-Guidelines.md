@@ -31,8 +31,8 @@ Implementing this feature early in development ensures that the API will exhibit
 Note: If the mock parameter is included in a request to the production environment, an error should be raised.
 
 
-1. Use nouns but no verbs
-=========================
+Use nouns but no verbs
+======================
 
 Use RESTful URLs and actions
 ----------------------------
