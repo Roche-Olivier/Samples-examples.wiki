@@ -17,15 +17,14 @@
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-using-libraries">WFE using libraries</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-Template">WFE Template</a> 
 
-
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-site-:-Setup-and-folder-structure">API server: Setup and folder structure</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-server-:-Adding-routing">API server: Routing</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-server-:-Routing-with-parameters">API server: Routing with params</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Server-swagger-setup">API server:  Adding swagger</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Template">API Template</a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/Some-API-Guidelines">API Guidelines</a> 
 
 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Guidelines">API Guidelines</a> 
 * <b>Electron</b>
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Electron-example-1-(Hello-world)">Hello world</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Electron-example-2-(Logical-folder-structure)">Logical folder structure</a> 
