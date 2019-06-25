@@ -21,7 +21,21 @@ Add the relevant libraries to your index.html page <br>
 Now that we have the libraries in our header, they will load whenever the page loads. We can utilize them to create almost anything on the page.<br>
 Lets take alook at a very basic example.
 
-**Bootstrap styling:**
+***
+
+**jQuery**
+
+> https://jquery.com/
+
+> jQuery is a fast, small, and feature-rich JavaScript library. It makes things like HTML document traversal and manipulation, event handling, animation, and Ajax much simpler with an easy-to-use API that works across a multitude of browsers. With a combination of versatility and extensibility, jQuery has changed the way that millions of people write JavaScript.
+
+Lets take a look at a very basic example<br>
+
+***
+
+
+**Bootstrap**
+
 One of the libraries is `Bootstrap`, lets take a look how that works. Open your `index.html` file and change the body to look like this:
 ```
 <body>
@@ -56,6 +70,11 @@ For further information on bootstrap here is the documentation
 
 > https://getbootstrap.com/docs/4.0/getting-started/introduction/
 
+
+***
+
+
+**jQuery**
 
 
 
