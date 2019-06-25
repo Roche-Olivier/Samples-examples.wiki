@@ -31,8 +31,8 @@ Implementing this feature early in development ensures that the API will exhibit
 Note: If the mock parameter is included in a request to the production environment, an error should be raised.
 
 
-Use nouns but no verbs
-======================
+`> 1. Use nouns but no verbs`
+
 
 Use RESTful URLs and actions
 ----------------------------
@@ -82,8 +82,7 @@ Note that the override header should only be accepted on POST requests. GET requ
 
 
 
-2. Should the endpoint name be singular or plural?
-==================================================
+> **Should the endpoint name be singular or plural?**
 
 The keep-it-simple rule applies here. Although your inner-grammatician will tell you it's wrong to describe a single instance of a resource using a plural, the pragmatic answer is to keep the URL format consistent and always use a plural. Not having to deal with odd pluralization (person/people, goose/geese) makes the life of the API consumer better and is easier for the API provider to implement (as most modern frameworks will natively handle /tickets and /tickets/12 under a common controller).
 Do not mix up singular and plural nouns. Keep it simple and use only plural nouns for all resources.
