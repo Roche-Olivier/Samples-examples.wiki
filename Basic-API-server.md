@@ -60,6 +60,7 @@ For an API site we would at least have a nice front end and a navigator to show 
 Change your `index.html` file to look like this.
 ```
 <html>
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -73,39 +74,40 @@ Change your `index.html` file to look like this.
     <script type="text/javascript" src="/js/app_base.js"></script>
     <link rel="stylesheet" href="/css/app_base.css">
     <script type="text/javascript" src="/js/pages/app_intialize.js"></script>
+
 </head>
+
 <body>
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="/pages/index.html">Home</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/swagger">Open API documentation</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
     <div class="container">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title">Welcome to the API site 
-                   <small><span data-bind="text: my_observable_field"></span></small>
-                </h5>
+                <h5 class="card-title">Welcome to the API site </h5>
                 <p class="card-text">
                     <div class="jumbotron">
                         API - template<br>
                     </div>
                 </p>
-                <a href="#" class="btn btn-primary">Go somewhere</a>
             </div>
         </div>
     </div>
-
-    <script>
-        var dm
-        $(document).ready(function () {
-            console.log("DOM ready!");
-            dm = new DocumentModel(this);
-            page_load.init_ko()
-            ko.applyBindings(dm);
-            page_load.init_page()
-        });
-        function DocumentModel(hostThisContext) {
-            var self = this;
-            self.hostContext = hostThisContext;
-        }
-    </script>
 </body>
+
 </html>
 ```
 
