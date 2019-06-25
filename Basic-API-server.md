@@ -26,6 +26,17 @@ In the project root folder run the following command :
 We now have the path package to work with in our application. Lets create the folder structure next to keep the server separate from the client code.
 
 
+***
+
+
+**Use the WFE template for a quick start to your API site**
+
+> <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/Node/_5_web_server__wfe_template"><b>WFE template</b></span></a> 
+
+
+***
+
+
 **Creating a folder structure for a API application**
 
 Create a folder structure that looks like this under your main application folder.<br>
@@ -52,12 +63,15 @@ Create a folder structure that looks like this under your main application folde
 |   +-- package-lock.json
 |   +-- package.json
 |   +-- README.md
+|   +-- swagger
+|      +-- swagger.json
 ```
 
-> Create the files and the folders , some of the files and folders will be there already
-
+> Create the files and the folders , some of the files and folders will be used in the later tutorial, but while we are here lets do it, then its done.
 
 **Setting up the server to find the HTML pages**
+
+For an API site we would at least have a nice front end and a navigator to show the swagger end points.
 
 Change your `index.js` file to look like this.
 ```
@@ -72,7 +86,7 @@ app.use('/js/', express.static(path.join(__dirname, '/content/js')));
 app.get('/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
 app.get('/home/', function (req, res) { res.sendFile(path.join(__dirname + '/content/pages/index.html')); });
 
-app.listen(3100)
+app.listen(3101)
 ```
 
 This shows the express server where all the files is that you will need to render the web page.
