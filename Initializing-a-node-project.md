@@ -1,5 +1,7 @@
 **Starting the initialization**
 
+Create a new folder for your project (project root folder).
+
 Open a command prompt window and navigate to your project root folder.
 
 Type in the following command:
