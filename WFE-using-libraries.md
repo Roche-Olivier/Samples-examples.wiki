@@ -100,12 +100,53 @@ The page of the site would look like this now.
 
 > https://knockoutjs.com/documentation/introduction.html
 
-> Knockout is a JavaScript library that helps you to create rich, responsive display and editor user interfaces with a clean underlying data model. Any time you have sections of UI that update dynamically (e.g., changing depending on the user’s actions or when an external data source changes), KO can help you implement it more simply and maintainably.<br>Developers familiar with Ruby on Rails, ASP.NET MVC, or other MV* technologies may see MVVM as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data… whatever works for you :)
+> Knockout is a JavaScript library that helps you to create rich, responsive display and editor user interfaces with a clean underlying data model. Any time you have sections of UI that update dynamically (e.g., changing depending on the user’s actions or when an external data source changes), KO can help you implement it more simply and maintainably.
+
+> Developers familiar with Ruby on Rails, ASP.NET MVC, or other MV* technologies may see MVVM as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data… whatever works for you :)
 
 Lets see how this works:
-Change your script scrion to look like this<br>
+Change your body of your `index.html` page to look like this<br>
 ```
-dfsd
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">
+                    <div class="jumbotron">
+                        Hello to my static page...
+                        <span data-bind="text: my_observable_field"></span>
+                    </div>
+                </p>
+                <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var dm
+        $(document).ready(function () {
+            console.log("ready!");
+            console.log("This is the console log")
+
+            dm = new DocumentModel(this);
+            page_load.init_ko()
+            ko.applyBindings(dm);
+
+            dm.my_observable_field("My value")
+        });
+
+        function DocumentModel(hostThisContext) {
+            var self = this;
+            self.hostContext = hostThisContext;
+        }
+        var page_load = {
+            init_ko: function () {
+                dm.my_observable_field = ko.observable()
+            }
+        }
+    </script>
+</body>
 ```
 
 Save the files and run the application.
