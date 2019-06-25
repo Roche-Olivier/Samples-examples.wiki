@@ -100,12 +100,10 @@ The page of the site would look like this now.
 
 > https://knockoutjs.com/documentation/introduction.html
 
-> Knockout is a JavaScript library that helps you to create rich, responsive display and editor user interfaces with a clean underlying data model. Any time you have sections of UI that update dynamically (e.g., changing depending on the user’s actions or when an external data source changes), KO can help you implement it more simply and maintainably.
-
-> Developers familiar with Ruby on Rails, ASP.NET MVC, or other MV* technologies may see MVVM as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data… whatever works for you :)
+> Knockout is a JavaScript library that helps you to create rich, responsive display and editor user interfaces with a clean underlying data model. Any time you have sections of UI that update dynamically (e.g., changing depending on the user’s actions or when an external data source changes), KO can help you implement it more simply and maintainably.<br>Developers familiar with Ruby on Rails, ASP.NET MVC, or other MV* technologies may see MVVM as a real-time form of MVC with declarative syntax. In another sense, you can think of KO as a general way to make UIs for editing JSON data… whatever works for you :)
 
 Lets see how this works:
-Change your script scrion to look like this 👍 
+Change your script scrion to look like this<br>
 ```
 dfsd
 ```
@@ -125,15 +123,8 @@ Open your browser and navigate to the following page: HTTP://localhost:3100/
 
 > https://momentjs.com/docs/
 
-> Moment was designed to work both in the browser and in Node.js.
-
-> All code should work in both of these environments, and all unit tests are run in both of these environments.
-
-> Currently the following browsers are used for the ci system: Chrome on Windows XP, IE 8, 9, and 10 on Windows 7, IE 11 on Windows 10, latest Firefox on Linux, and latest Safari on OSX 10.8 and 10.11.
-
-> If you want to try the sample codes below, just open your browser's console and enter them.
+> Moment was designed to work both in the browser and in Node.js.<br> All code should work in both of these environments, and all unit tests are run in both of these environments.<br> Currently the following browsers are used for the ci system: Chrome on Windows XP, IE 8, 9, and 10 on Windows 7, IE 11 on Windows 10, latest Firefox on Linux, and latest Safari on OSX 10.8 and 10.11.<br> If you want to try the sample codes below, just open your browser's console and enter them.
 
 
-> https://knockoutjs.com/documentation/introduction.html
 
 [Back to the home page...](HTTP://github.com/Roche-Olivier/Examples/wiki)
