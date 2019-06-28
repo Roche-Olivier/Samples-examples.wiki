@@ -3,7 +3,7 @@
 
 **Use the WFE template for a quick start to your API site**
 
-> <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/Node/WFE_Template_2019_06"><b>WFE template 2019-06</b></span></a> 
+> <a href="https://github.com/Roche-Olivier/Examples/tree/master/Examples/NodeJs/WFE_Template__2019_06"><b>WFE template 2019-06</b></span></a> 
 
 After you have the files locally, navigate you this application root directory and open a prompt.<br>
 You can run the following command to install all the packages in the package.json file<br>
