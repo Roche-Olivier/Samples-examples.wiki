@@ -66,6 +66,8 @@ app.get('/home/', function (req, res) { res.sendFile(path.join(__dirname + '/con
 app.listen(3100)
 ```
 
+`__dirname` is the folder the current app is executing in.
+
 This shows the express server where all the files is that you will need to render the web page.
 
 In other words it resolves all the web paths to paths on the file system.
