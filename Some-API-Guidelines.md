@@ -289,3 +289,140 @@ Note: If the mock parameter is included in a request to the production environme
 > For what it's worth, all three methods above are just ways to transport the token across the API boundary. The actual underlying token itself could be identical.<br>
 
 
+14.Documentation
+================
+
+> An API is only as good as its documentation. The docs should be easy to find and publically accessible. Most developers will check out the docs before attempting any integration effort. When the docs are hidden inside a PDF file or require signing in, they're not only difficult to find but also not easy to search.<br>
+> <br>
+> The docs should show examples of complete request/response cycles. Preferably, the requests should be pastable examples - either links that can be pasted into a browser or curl examples that can be pasted into a terminal. GitHub and Stripe do a great job with this.<br>
+> <br>
+> Once you release a public API, you've committed to not breaking things without notice. The documentation must include any deprecation schedules and details surrounding externally visible API updates. Updates should be delivered via a blog (i.e. a changelog) or a mailing list (preferably both!).<br>
+
+15.Versioning
+=============
+
+> Always version your API. Versioning helps you iterate faster and prevents invalid requests from hitting updated endpoints. It also helps smooth over any major API version transitions as you can continue to offer old API versions for a period of time.<br>
+> <br>
+> There are mixed opinions around whether an API version should be included in the URL or in a header. Academically speaking, it should probably be in a header. However, the version needs to be in the URL to ensure browser explorability of the resources across versions (remember the API requirements specified at the top of this post?).<br>
+> <br>
+> I'm a big fan of the approach that Stripe has taken to API versioning - the URL has a major version number (v1), but the API has date based sub-versions which can be chosen using a custom HTTP request header. In this case, the major version provides structural stability of the API as a whole while the sub-versions accounts for smaller changes (field deprecations, endpoint changes, etc).<br>
+> <br>
+> An API is never going to be completely stable. Change is inevitable. What's important is how that change is managed. Well documented and announced multi-month deprecation schedules can be an acceptable practice for many APIs. It comes down to what is reasonable given the industry and possible consumers of the API.<br>
+> <br>
+> Make the API Version mandatory and do not release an unversioned API. Use a simple ordinal number and avoid dot notation such as 2.5.<br>
+> <br>
+> We are using the url for the API versioning starting with the letter „v“<br>
+> /blog/api/v1<br>
+
+
+16.Result filtering, sorting & searching
+========================================
+
+> Mobile clients display just a few attributes in a list. They don’t need all attributes of a resource. Give the API consumer the ability to choose returned fields. This will also reduce the network traffic and speed up the usage of the API.<br>
+> <br>
+> It's best to keep the base resource URLs as lean as possible. Complex result filters, sorting requirements and advanced searching (when restricted to a single type of resource) can all be easily implemented as query parameters on top of the base URL. Let's look at these in more detail:<br>
+> <br>
+> Filtering: Use a unique query parameter for each field that implements filtering. For example, when requesting a list of tickets from the /tickets endpoint, you may want to limit these to only those in the open state. This could be accomplished with a request like GET /tickets?state=open. Here, state is a query parameter that implements a filter.<br>
+> <br>
+> Sorting: Similar to filtering, a generic parameter sort can be used to describe sorting rules. Accommodate complex sorting requirements by letting the sort parameter take in list of comma separated fields, each with a possible unary negative to imply descending sort order. Let's look at some examples:<br>
+> <br>
+> Allow ascending and descending sorting over multiple fields.<br>
+> <br>
+> GET /cars?sort=-manufactorer,+model<br>
+> This returns a list of cars sorted by descending manufacturers and ascending models.<br>
+> <br>
+> GET /tickets?sort=-priority - Retrieves a list of tickets in descending order of priority<br>
+> GET /tickets?sort=-priority,created_at - Retrieves a list of tickets in descending order of priority. Within a specific priority, older tickets are ordered first<br>
+> Searching: Sometimes basic filters aren't enough and you need the power of full text search. Perhaps you're already using ElasticSearch or another Lucene based search technology. When full text search is used as a mechanism of retrieving resource instances for a specific type of resource, it can be exposed on the API as a query parameter on the resource's endpoint. Let's say q. Search queries should be passed straight to the search engine and API output should be in the same format as a normal list result.<br>
+> <br>
+> Combining these together, we can build queries like:<br>
+> <br>
+> GET /tickets?sort=-updated_at - Retrieve recently updated tickets<br>
+> GET /tickets?state=closed&sort=-updated_at - Retrieve recently closed tickets<br>
+> GET /tickets?q=return&state=open&sort=-priority,created_at - Retrieve the highest priority open tickets mentioning the word 'return'<br>
+> Aliases for common queries<br>
+> <br>
+> To make the API experience more pleasant for the average consumer, consider packaging up sets of conditions into easily accessible RESTful paths. For example, the recently closed tickets query above could be packaged up as GET /tickets/recently_closed<br>
+
+
+17.Limiting which fields are returned by the API
+================================================
+
+> The API consumer doesn't always need the full representation of a resource. The ability select and chose returned fields goes a long way in letting the API consumer minimize network traffic and speed up their own usage of the API.<br>
+> <br>
+> Use a fields query parameter that takes a comma separated list of fields to include. For example, the following request would retrieve just enough information to display a sorted listing of open tickets:<br>
+> <br>
+> GET /tickets?fields=id,subject,customer_name,updated_at&state=open&sort=-updated_at<br>
+
+
+
+18.Caching
+==========
+
+> HTTP provides a built-in caching framework! All you have to do is include some additional outbound response headers and do a little validation when you receive some inbound request headers.<br>
+> <br>
+> There are 2 approaches: ETag and Last-Modified<br>
+> <br>
+> ETag: When generating a request, include a HTTP header ETag containing a hash or checksum of the representation. This value should change whenever the output representation changes. Now, if an inbound HTTP requests contains a If-None-Match header with a matching ETag value, the API should return a 304 Not Modified status code instead of the output representation of the resource.<br>
+> <br>
+> Last-Modified: This basically works like to ETag, except that it uses timestamps. The response header Last-Modified contains a timestamp in RFC 1123 format which is validated against If-Modified-Since. Note that the HTTP spec has had 3 different acceptable date formats and the server should be prepared to accept any one of them.<br>
+
+
+
+19.Errors
+=========
+
+> It is hard to work with an API that ignores error handling. Pure returning of a HTTP 500 with a stacktrace is not very helpful.<br>
+> <br>
+> Just like an HTML error page shows a useful error message to a visitor, an API should provide a useful error message in a known consumable format. The representation of an error should be no different than the representation of any resource, just with its own set of fields.<br>
+> <br>
+> The API should always return sensible HTTP status codes. API errors typically break down into 2 types: 400 series status codes for client issues & 500 series status codes for server issues. At a minimum, the API should standardize that all 400 series errors come with consumable JSON error representation. If possible (i.e. if load balancers & reverse proxies can create custom error bodies), this should extend to 500 series status codes.<br>
+> <br>
+> A JSON error body should provide a few things for the developer - a useful error message, a unique error code (that can be looked up for more details in the docs) and possibly a detailed description. JSON output representation for something like this would look like:<br>
+> <br>
+> <br>
+> {<br>
+>   "code" : 1234,<br>
+>   "message" : "Something bad happened :(",<br>
+>   "description" : "More details about the error here"<br>
+> }<br>
+> Validation errors for PUT, PATCH and POST requests will need a field breakdown. This is best modeled by using a fixed top-level error code for validation failures and providing the detailed errors in an additional errors field, like so:<br>
+> <br>
+> <br>
+> {<br>
+>   "code" : 1024,<br>
+>   "message" : "Validation Failed",<br>
+>   "errors" : [<br>
+>     {<br>
+>       "code" : 5432,<br>
+>       "field" : "first_name",<br>
+>       "message" : "First name cannot have fancy characters"<br>
+>     },<br>
+>     {<br>
+>        "code" : 5622,<br>
+>        "field" : "password",<br>
+>        "message" : "Password cannot be blank"<br>
+>     }<br>
+>   ]<br>
+> }<br>
+> <br>
+> Use error payloads<br>
+> <br>
+> All exceptions should be mapped in an error payload. Here is an example how a JSON payload should look like.<br>
+> <br>
+> 01{<br>
+> 02  "errors": [<br>
+> 03   {<br>
+> 04    "userMessage": "Sorry, the requested resource does not exist",<br>
+> 05    "internalMessage": "No car found in the database",<br>
+> 06    "code": 34,<br>
+> 07    "more info": "http://dev.mwaysolutions.com/blog/api/v1/errors/12345"<br>
+> 08   }<br>
+> 09  ]<br>
+> 10} <br>
+
+
+20.In Summary
+=============
+<br>
+An API is a user interface for developers. Put the effort in to ensure it's not just functional but pleasant to use.<br>
