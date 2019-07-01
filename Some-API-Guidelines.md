@@ -77,3 +77,17 @@ Use RESTful URLs and actions
 > <br>
 > GET /users/711?activate or<br>
 > GET /users/711/activate<br>
+> <br>
+> Updates & creation should return a resource representation<br>
+> ----------------------------------------------------------<br>
+> <br>
+> A PUT, POST or PATCH call may make modifications to fields of the underlying resource that weren't part of the provided parameters (for example: created_at or updated_at timestamps). To prevent an API consumer from having to hit the API again for an updated representation, have the API return the updated (or created) representation as part of the response.<br>
+> <br>
+> In case of a POST that resulted in a creation, use a HTTP 201 status code and include a Location header that points to the URL of the new resource.<br>
+> <br>
+> Overriding the HTTP method<br>
+> --------------------------<br>
+> <br>
+> Some HTTP clients can only work with simple GET and POST requests. To increase accessibility to these limited clients, the API needs a way to override the HTTP method. Although there aren't any hard standards here, the popular convention is to accept a request header X-HTTP-Method-Override with a string value containing one of PUT, PATCH or DELETE.<br>
+> <br>
+> Note that the override header should only be accepted on POST requests. GET requests should never change data on the server!<br>
