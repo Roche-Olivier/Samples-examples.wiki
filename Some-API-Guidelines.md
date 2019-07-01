@@ -89,8 +89,8 @@ Note: If the mock parameter is included in a request to the production environme
 > <br>
 > Note that the override header should only be accepted on POST requests. GET requests should never change data on the server!<br>
 
-2.Should the endpoint name be singular or plural?
-=================================================
+2.Endpoint name be singular or plural?
+======================================
 
 > The keep-it-simple rule applies here. Although your inner-grammatician will tell you it's wrong to describe a single instance of a resource using a plural, the pragmatic answer is to keep the URL format consistent and always use a plural. Not having to deal with odd pluralization (person/people, goose/geese) makes the life of the API consumer better and is easier for the API provider to implement (as most modern frameworks will natively handle /tickets and /tickets/12 under a common controller).<br>
 > Do not mix up singular and plural nouns. Keep it simple and use only plural nouns for all resources.<br>
@@ -121,6 +121,14 @@ Note: If the mock parameter is included in a request to the production environme
 > GET /cars/711/drivers/4 Returns driver #4 for car 711<br>
 
 
+4.Actions that don't fit into CRUD operations?
+==============================================
+
+> This is where things can get fuzzy. There are a number of approaches:<br>
+> <br>
+> Restructure the action to appear like a field of a resource. This works if the action doesn't take parameters. For example an activate action could be mapped to a boolean activated field and updated via a PATCH to the resource.<br>
+> Treat it like a sub-resource with RESTful principles. For example, GitHub's API lets you star a gist with PUT /gists/:id/star and unstar with DELETE /gists/:id/star.<br>
+> Sometimes you really have no way to map the action to a sensible RESTful structure. For example, a multi-resource search doesn't really make sense to be applied to a specific resource's endpoint. In this case, /search would make the most sense even though it isn't a resource.<br> This is OK - just do what's right from the perspective of the API consumer and make sure it's documented clearly to avoid confusion.<br>
 
 
 
