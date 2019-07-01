@@ -43,3 +43,37 @@ Mock Responses
 Implementing this feature early in development ensures that the API will exhibit consistent behavior, supporting a test driven development methodology.<br>
 Note: If the mock parameter is included in a request to the production environment, an error should be raised.
 
+1.Use nouns but no verbs
+========================
+
+Use RESTful URLs and actions
+----------------------------
+
+> If there's one thing that has gained wide adoption, it's RESTful principles. These were first introduced by Roy Fielding in Chapter 5 of his dissertation on network based software architectures.<br>
+The key principles of REST involve separating your API into logical resources. These resources are manipulated using HTTP requests where the method (GET, POST, PUT, PATCH, DELETE) has specific meaning.<br>
+<br>
+For an easy understanding use this structure for every resource:<br>
+<br>
+But what can I make a resource? Well, these should be nouns (not verbs!) that make sense from the perspective of the API consumer. Although your internal models may map neatly to resources, it isn't necessarily a one-to-one mapping. The key here is to not leak irrelevant implementation details out to your API! <br>
+<br>
+Once you have your resources defined, you need to identify what actions apply to them and how those would map to your API. RESTful principles provide strategies to handle CRUD actions using HTTP methods mapped as follows:<br>
+<br>
+GET /tickets        - Retrieves a list of tickets<br>
+GET /tickets/12     - Retrieves a specific ticket<br>
+POST /tickets       - Creates a new ticket<br>
+PUT /tickets/12     - Updates ticket #12<br>
+PATCH /tickets/12   - Partially updates ticket #12<br>
+DELETE /tickets/12  - Deletes ticket #12<br>
+The great thing about REST is that you're leveraging existing HTTP methods to implement significant functionality on just a single /tickets endpoint. There are no method naming conventions to follow and the URL structure is clean & clear.<br>
+<br>
+Do not use verbs:
+-----------------
+/getAllCars<br>
+/createNewCar<br>
+/deleteAllRedCars<br>
+<br>
+Use PUT, POST and DELETE methods  instead of the GET method to alter the state.<br>
+Do not use GET for state changes:<br>
+<br>
+GET /users/711?activate or<br>
+GET /users/711/activate<br>
