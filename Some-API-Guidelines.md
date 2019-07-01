@@ -46,8 +46,7 @@ Note: If the mock parameter is included in a request to the production environme
 1.Use nouns but no verbs
 ========================
 
-Use RESTful URLs and actions
-----------------------------
+**Use RESTful URLs and actions**
 
 > If there's one thing that has gained wide adoption, it's RESTful principles. These were first introduced by Roy Fielding in Chapter 5 of his dissertation on network based software architectures.<br>
 > The key principles of REST involve separating your API into logical resources. These resources are manipulated using HTTP requests where the method (GET, POST, PUT, PATCH, DELETE) has specific meaning.<br>
@@ -66,8 +65,8 @@ Use RESTful URLs and actions
 > DELETE /tickets/12  - Deletes ticket #12<br>
 > The great thing about REST is that you're leveraging existing HTTP methods to implement significant functionality on just a single /tickets endpoint. There are no method naming conventions to follow and the URL structure is clean & clear.<br>
 > <br>
-> Do not use verbs:<br>
-> -----------------<br>
+> **Do not use verbs:**<br>
+<br>
 > /getAllCars<br>
 > /createNewCar<br>
 > /deleteAllRedCars<br>
