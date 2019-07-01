@@ -24,10 +24,10 @@
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Template">API Template</a> 
 ** <a href="https://github.com/Roche-Olivier/Examples/wiki/Some-API-Guidelines">API Guidelines</a> 
 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-docker---Start">WFE Docker: Start </a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/WFE-docker:-Start">WFE Docker: Start </a> 
 
 
-** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-Docker---Start">API Docker: Start </a> 
+** <a href="https://github.com/Roche-Olivier/Examples/wiki/API-docker:-Start">API Docker: Start </a> 
 
 
 
