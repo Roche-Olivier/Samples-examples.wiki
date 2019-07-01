@@ -149,6 +149,143 @@ Note: If the mock parameter is included in a request to the production environme
 > To further hammer in this point, Twitter found that there was an 80% savings (in some cases) when enabling gzip compression on their Streaming API. Stack Exchange went as far as to never return a response that's not compressed!<br>
 
 
+6.snake_case vs camelCase for field names
+=========================================
 
+> If you're using JSON (JavaScript Object Notation) as your primary representation format, the "right" thing to do is to follow JavaScript naming conventions - and that means camelCase for field names! If you then go the route of building client libraries in various languages, it's best to use idiomatic naming conventions in them - camelCase for C# & Java, snake_case for python & ruby.<br>
+> <br>
+> Food for thought: I've always felt that snake_case is easier to read than JavaScript's convention of camelCase. I just didn't have any evidence to back up my gut feelings, until now. Based on an eye tracking study on camelCase and snake_case (PDF) from 2010, snake_case is 20% easier to read than camelCase! That impact on readability would affect API explorability and examples in documentation.<br>
+> <br>
+> Many popular JSON APIs use snake_case. I suspect this is due to serialization libraries following naming conventions of the underlying language they are using. Perhaps we need to have JSON serialization libraries handle naming convention transformations.<br>
+
+
+7.JSON encoded POST, PUT & PATCH bodies
+=======================================
+
+> If you're following the approach in this post, then you've embraced JSON for all API output. Let's consider JSON for API input.<br>
+> <br>
+> Many APIs use URL encoding in their API request bodies. URL encoding is exactly what it sounds like - request bodies where key value pairs are encoded using the same conventions as one would use to encode data in URL query parameters. This is simple, widely supported and gets the job done.<br>
+> <br>
+> However, URL encoding has a few issues that make it problematic. It has no concept of data types. This forces the API to parse integers and booleans out of strings. Furthermore, it has no real concept of hierarchical structure. Although there are some conventions that can build some structure out of key value pairs (like appending [ ] to a key to represent an array), this is no comparison to the native hierarchical structure of JSON.<br>
+> <br>
+> If the API is simple, URL encoding may suffice. However, complex APIs should stick to JSON for their API input. Either way, pick one and be consistent throughout the API.<br>
+> <br>
+> An API that accepts JSON encoded POST, PUT & PATCH requests should also require the Content-Type header be set to application/json or throw a 415 Unsupported Media Type HTTP status code.<br>
+
+
+8.Pagination
+============
+
+> Envelope loving APIs typically include pagination data in the envelope itself. And I don't blame them - until recently, there weren't many better options. The right way to include pagination details today is using the Link header introduced by RFC 5988.<br>
+> <br>
+> An API that uses the Link header can return a set of ready-made links so the API consumer doesn't have to construct links themselves. This is especially important when pagination is cursor based. Here is an example of a Link header used properly, grabbed from GitHub's documentation:<br>
+> <br>
+> <br>
+> Link: <https://api.github.com/user/repos?page=3&per_page=100>; rel="next", <https://api.github.com/user/repos?page=50&per_page=100>; rel="last"<br>
+> But this isn't a complete solution as many APIs do like to return the additional pagination information, like a count of the total number of available results. An API that requires sending a count can use a custom HTTP header like X-Total-Count.<br>
+> <br>
+> Use limit and offset. It is flexible for the user and common in leading databases. The default should be limit=20 and offset=0<br>
+> <br>
+> GET /cars?offset=10&limit=5<br>
+> To send the total entries back to the user use the custom HTTP header: X-Total-Count.<br>
+> <br>
+> Links to the next or previous page should be provided in the HTTP header link as well. It is important to follow this link header values instead of constructing your own URLs.<br>
+> <br>
+> Link: <https://blog.mwaysolutions.com/sample/api/v1/cars?offset=15&limit=5>; rel="next",<br>
+> <https://blog.mwaysolutions.com/sample/api/v1/cars?offset=50&limit=3>; rel="last",<br>
+> <https://blog.mwaysolutions.com/sample/api/v1/cars?offset=0&limit=5>; rel="first",<br>
+> <https://blog.mwaysolutions.com/sample/api/v1/cars?offset=5&limit=5>; rel="prev",<br>
+ 
+
+9.Auto loading related resource representations
+===============================================
+
+> There are many cases where an API consumer needs to load data related to (or referenced) from the resource being requested. Rather than requiring the consumer to hit the API repeatedly for this information, there would be a significant efficiency gain from allowing related data to be returned and loaded alongside the original resource on demand.<br>
+> <br>
+> However, as this does go against some RESTful principles, we can minimize our deviation by only doing so based on an embed (or expand) query parameter.<br>
+> <br>
+> In this case, embed would be a comma separated list of fields to be embedded. Dot-notation could be used to refer to sub-fields. For example:<br>
+> <br>
+> GET /tickets/12?embed=customer.name,assigned_user<br>
+> <br>
+> This would return a ticket with additional details embedded, like:<br>
+> <br>
+> <br>
+> {<br>
+>   "id" : 12,<br>
+>   "subject" : "I have a question!",<br>
+>   "summary" : "Hi, ....",<br>
+>   "customer" : {<br>
+>     "name" : "Bob"<br>
+>   },<br>
+>   assigned_user: {<br>
+>    "id" : 42,<br>
+>    "name" : "Jim",<br>
+>   }<br>
+> }<br>
+> Of course, ability to implement something like this really depends on internal complexity. This kind of embedding can easily result in an N+1 select issue.<br>
+
+
+10.Rate limiting
+================
+
+> To prevent abuse, it is standard practice to add some sort of rate limiting to an API. RFC 6585 introduced a HTTP status code 429 Too Many Requests to accommodate this.<br>
+> <br>
+> However, it can be very useful to notify the consumer of their limits before they actually hit it. This is an area that currently lacks standards but has a number of popular conventions using HTTP response headers.<br>
+> <br>
+> At a minimum, include the following headers (using Twitter's naming conventions as headers typically don't have mid-word capitalization):<br>
+> <br>
+> X-Rate-Limit-Limit - The number of allowed requests in the current period<br>
+> X-Rate-Limit-Remaining - The number of remaining requests in the current period<br>
+> X-Rate-Limit-Reset - The number of seconds left in the current period<br>
+> Why is number of seconds left being used instead of a time stamp for X-Rate-Limit-Reset?<br>
+> <br>
+> A timestamp contains all sorts of useful but unnecessary information like the date and possibly the time-zone. An API consumer really just wants to know when they can send the request again & the number of seconds answers this question with minimal additional processing on their end. It also avoids issues related to clock skew.<br>
+> <br>
+> Some APIs use a UNIX timestamp (seconds since epoch) for X-Rate-Limit-Reset. Don't do this!<br>
+> <br>
+> Why is it bad practice to use a UNIX timestamp for X-Rate-Limit-Reset?<br>
+> <br>
+> The HTTP spec already specifies using RFC 1123 date formats (currently being used in Date, If-Modified-Since & Last-Modified HTTP headers). If we were to specify a new HTTP header that takes a timestamp of some sort, it should follow RFC 1123 conventions instead of using UNIX timestamps.<br>
+
+
+12.HTTP status codes
+====================
+
+> HTTP defines a bunch of meaningful status codes that can be returned from your API. These can be leveraged to help the API consumers route their responses accordingly. I've curated a short list of the ones that you definitely should be using:
+> <br>
+> 200 OK - Response to a successful GET, PUT, PATCH or DELETE. Can also be used for a POST that doesn't result in a creation.<br>
+> 201 Created - Response to a POST that results in a creation. Should be combined with a Location header pointing to the location of the new resource<br>
+> 204 No Content - Response to a successful request that won't be returning a body (like a DELETE request)<br>
+> <br>
+> 304 Not Modified - Used when HTTP caching headers are in play<br>
+> <br>
+> 400 Bad Request - The request is malformed, such as if the body does not parse<br>
+> 401 Unauthorized - When no or invalid authentication details are provided. Also useful to trigger an auth popup if the API is used from a browser<br>
+> 403 Forbidden - When authentication succeeded but authenticated user doesn't have access to the resource<br>
+> 404 Not Found - When a non-existent resource is requested<br>
+> 405 Method Not Allowed - When an HTTP method is being requested that isn't allowed for the authenticated user<br>
+> 410 Gone - Indicates that the resource at this end point is no longer available. Useful as a blanket response for old API versions<br>
+> 415 Unsupported Media Type - If incorrect content type was provided as part of the request<br>
+> 422 Unprocessable Entity - Used for validation errors<br>
+> 429 Too Many Requests - When a request is rejected due to rate limiting<br>
+> <br>
+> 500 – Internal Server Error – API developers should avoid this error. If an error occurs in the global catch blog, the stracktrace should be logged and not returned as response.<br>
+
+13.Authentication
+=================
+
+> A RESTful API should be stateless. This means that request authentication should not depend on cookies or sessions. Instead, each request should come with some sort authentication credentials.<br>
+> <br>
+> By always using SSL, the authentication credentials can be simplified to a randomly generated access token that is delivered in the user name field of HTTP Basic Auth. The great thing about this is that it's completely browser explorable - the browser will just popup a prompt asking for credentials if it receives a 401 Unauthorized status code from the server.<br>
+> Today, your web APIs can get accessed from anywhere there is internet (like libraries, coffee shops, airports among others). Not all of these are secure. Many don't encrypt communications at all, allowing for easy eavesdropping or impersonation if authentication credentials are hijacked.<br>
+> Another advantage of always using SSL is that guaranteed encrypted communications simplifies authentication efforts - you can get away with simple access tokens instead of having to sign each API request.<br>
+> One thing to watch out for is non-SSL access to API URLs. Do not redirect these to their SSL counterparts. Throw a hard error instead! The last thing you want is for poorly configured clients to send requests to an unencrypted endpoint, just to be silently redirected to the actual encrypted endpoint.<br>
+> <br>
+> However, this token-over-basic-auth method of authentication is only acceptable in cases where it's practical to have the user copy a token from an administration interface to the API consumer environment. In cases where this isn't possible, OAuth 2 should be used to provide secure token transfer to a third party. OAuth 2 uses Bearer tokens & also depends on SSL for its underlying transport encryption.<br>
+> <br>
+> An API that needs to support JSONP will need a third method of authentication, as JSONP requests cannot send HTTP Basic Auth credentials or Bearer tokens. In this case, a special query parameter access_token can be used. Note: there is an inherent security issue in using a query parameter for the token as most web servers store query parameters in server logs.<br>
+> <br>
+> For what it's worth, all three methods above are just ways to transport the token across the API boundary. The actual underlying token itself could be identical.<br>
 
 
