@@ -100,3 +100,31 @@ Note: If the mock parameter is included in a request to the production environme
 > /products instead of /product<br>
 > /settings instead of /setting<br>
 
+3.Deal with relations? 
+======================
+
+> If a relation can only exist within another resource, RESTful principles provide useful guidance. 
+> Let's look at this with an example. A ticket consists of a number of messages. These messages can be logically mapped to the /tickets endpoint as follows:<br>
+> <br>
+> GET /tickets/12/messages - Retrieves list of messages for ticket #12<br>
+> GET /tickets/12/messages/5 - Retrieves message #5 for ticket #12<br>
+> POST /tickets/12/messages - Creates a new message in ticket #12<br>
+> PUT /tickets/12/messages/5 - Updates message #5 for ticket #12<br>
+> PATCH /tickets/12/messages/5 - Partially updates message #5 for ticket #12<br>
+> DELETE /tickets/12/messages/5 - Deletes message #5 for ticket #12<br>
+> <br>
+> Alternatively, if a relation can exist independently of the resource, it makes sense to just include an identifier for it within the output representation of the resource. <br>
+> The API consumer would then have to hit the relation's endpoint. However, if the relation is commonly requested alongside the resource, the API could offer functionality to automatically embed the relation's representation and avoid the second hit to the API.<br>
+> If a resource is related to another resource use subresources.<br>
+> <br>
+> GET /cars/711/drivers/ Returns a list of drivers for car 711<br>
+> GET /cars/711/drivers/4 Returns driver #4 for car 711<br>
+
+
+
+
+
+
+
+
+
