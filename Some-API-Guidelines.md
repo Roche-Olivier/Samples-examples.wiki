@@ -134,19 +134,19 @@ Note: If the mock parameter is included in a request to the production environme
 5.Pretty print & ensure gzip is supported
 =========================================
 
-An API that provides white-space compressed output isn't very fun to look at from a browser. Although some sort of query parameter (like ?pretty=true) could be provided to enable pretty printing, an API that pretty prints by default is much more approachable. The cost of the extra data transfer is negligible, especially when you compare to the cost of not implementing gzip.<br>
-<br>
-Consider some use cases: What if an API consumer is debugging and has their code print out data it received from the API - It will be readable by default. Or if the consumer grabbed the URL their code was generating and hit it directly from the browser - it will be readable by default. These are small things. Small things that make an API pleasant to use!
-The output files have the following sizes:<br>
-<br>
-without-whitespace.txt - 1252 bytes<br>
-with-whitespace.txt - 1369 bytes<br>
-without-whitespace.txt.gz - 496 bytes<br>
-with-whitespace.txt.gz - 509 bytes<br>
-<br>
-In this example, the whitespace increased the output size by 8.5% when gzip is not in play and 2.6% when gzip is in play. On the other hand, the act of gzipping in itself provided over 60% in bandwidth savings. Since the cost of pretty printing is relatively small, it's best to pretty print by default and ensure gzip compression is supported!<br>
-<br>
-To further hammer in this point, Twitter found that there was an 80% savings (in some cases) when enabling gzip compression on their Streaming API. Stack Exchange went as far as to never return a response that's not compressed!<br>
+> An API that provides white-space compressed output isn't very fun to look at from a browser. Although some sort of query parameter (like ?pretty=true) could be provided to enable pretty printing, an API that pretty prints by default is much more approachable. The cost of the extra data transfer is negligible, especially when you compare to the cost of not implementing gzip.<br>
+> <br>
+> Consider some use cases: What if an API consumer is debugging and has their code print out data it received from the API - It will be readable by default. Or if the consumer grabbed the URL their code was generating and hit it directly from the browser - it will be readable by default. These are small things. Small things that make an API pleasant to use!
+> The output files have the following sizes:<br>
+> <br>
+> without-whitespace.txt - 1252 bytes<br>
+> with-whitespace.txt - 1369 bytes<br>
+> without-whitespace.txt.gz - 496 bytes<br>
+> with-whitespace.txt.gz - 509 bytes<br>
+> <br>
+> In this example, the whitespace increased the output size by 8.5% when gzip is not in play and 2.6% when gzip is in play. On the other hand, the act of gzipping in itself provided over 60% in bandwidth savings. Since the cost of pretty printing is relatively small, it's best to pretty print by default and ensure gzip compression is supported!<br>
+> <br>
+> To further hammer in this point, Twitter found that there was an 80% savings (in some cases) when enabling gzip compression on their Streaming API. Stack Exchange went as far as to never return a response that's not compressed!<br>
 
 
 
