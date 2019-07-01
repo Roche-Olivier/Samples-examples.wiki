@@ -66,8 +66,8 @@ PATCH /tickets/12   - Partially updates ticket #12<br>
 DELETE /tickets/12  - Deletes ticket #12<br>
 The great thing about REST is that you're leveraging existing HTTP methods to implement significant functionality on just a single /tickets endpoint. There are no method naming conventions to follow and the URL structure is clean & clear.<br>
 <br>
-Do not use verbs:
------------------
+Do not use verbs:<br>
+-----------------<br>
 /getAllCars<br>
 /createNewCar<br>
 /deleteAllRedCars<br>
